@@ -1598,6 +1598,24 @@
       ]
     },
     {
+      "id": "mistral-embed",
+      "companyId": "mistral",
+      "name": "Mistral Multimodal Embed",
+      "tierLabel": "Multimodal Embeddings",
+      "category": "multimodal",
+      "access": "open-weights",
+      "lifecycle": "active",
+      "summary": "Mistral's open-weight multimodal embedding line for multilingual text, images, and video.",
+      "releases": [
+        {
+          "version": "Mistral Multimodal Embed (Clipstral)",
+          "releasedAt": "2026-11-30",
+          "highlights": "1.24B open-weight model unifying images, video, and multilingual text in a shared 1,024-dimensional embedding space.",
+          "sourceUrl": "https://mistral.ai/news/mistral-multimodal-embed/"
+        }
+      ]
+    },
+    {
       "id": "moonshot-kimi",
       "companyId": "moonshot",
       "name": "Kimi K-Series",
