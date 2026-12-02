@@ -8,7 +8,7 @@ export interface ExternalModelLinks {
 
 /**
  * Verified model-level slugs on https://artificialanalysis.ai/models/<slug>
- * Checked against https://artificialanalysis.ai/leaderboards/models (Nov 2026).
+ * Checked against https://artificialanalysis.ai/leaderboards/models (Dec 2026).
  */
 const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   // OpenAI
@@ -188,7 +188,11 @@ export function resolveModelLinks(
       artificialAnalysisUrl = line.aaUrl;
     } else if (line.id === 'google-nano-banana') {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/image/models';
-    } else if (line.id === 'openai-realtime' || line.id === 'xai-grok-voice') {
+    } else if (
+      line.id === 'openai-realtime' ||
+      line.id === 'google-gemini-live' ||
+      line.id === 'xai-grok-voice'
+    ) {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-speech';
     } else if (line.id === 'mistral-voxtral') {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-text/streaming';
