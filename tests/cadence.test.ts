@@ -183,6 +183,15 @@ describe('Catalog data quality & filter behavior', () => {
         expect(links.arenaUrl.startsWith('https://arena.ai/')).toBe(true);
       }
     }
+
+    const currentLines = computeCatalogMetrics(
+      catalogJson as ModelCatalog,
+      '2026-12-03'
+    ).lines;
+    const transcribe = currentLines.find((line) => line.id === 'microsoft-transcribe')!;
+    expect(resolveModelLinks(transcribe, transcribe.currentRelease).artificialAnalysisUrl).toBe(
+      'https://artificialanalysis.ai/speech-to-text'
+    );
   });
 
   it('provides complete Chinese (zh) localization and supports Chinese search queries', () => {

@@ -1783,9 +1783,9 @@
       "name": "MiniMax M-Series",
       "tierLabel": "Frontier MoE",
       "category": "frontier",
-      "access": "open-weights",
+      "access": "proprietary",
       "lifecycle": "active",
-      "summary": "MiniMax's lightning-attention and sparse-MoE models built for ultra-long-context agents.",
+      "summary": "MiniMax's frontier multimodal MoE line, culminating in M4's 2.74T parameters, 66B active parameters, and 1M-token context.",
       "releases": [
         {
           "version": "MiniMax-M1 (80k)",
@@ -1816,6 +1816,12 @@
           "releasedAt": "2026-10-19",
           "highlights": "GA release delivering frontier-grade agentic speed at Flash pricing.",
           "sourceUrl": "https://www.minimax.io/blog/minimax-m31f"
+        },
+        {
+          "version": "MiniMax M4",
+          "releasedAt": "2026-12-03",
+          "highlights": "2.74T-parameter native multimodal MoE (66B active) with 1M context, MSA2 sparse attention, and frontier coding and agent performance.",
+          "sourceUrl": "https://www.minimax.io/blog/m4"
         }
       ]
     },
@@ -1864,6 +1870,24 @@
           "releasedAt": "2026-11-17",
           "highlights": "Ignite 2026 suite led by MAI Code 2, MAI Code 2 Flash, and MAI Cyber 2 Flash (86% lower output cost) for Copilot and MDASH.",
           "sourceUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-transcribe",
+      "companyId": "microsoft",
+      "name": "Microsoft MAI Transcribe",
+      "tierLabel": "Speech & Audio",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Microsoft AI's multilingual speech-to-text line for high-accuracy, low-latency transcription and diarization.",
+      "releases": [
+        {
+          "version": "MAI-Transcribe-2.5",
+          "releasedAt": "2026-12-03",
+          "highlights": "Public-preview multilingual transcription across 65 languages with keyword biasing, diarization, and under-six-second processing per audio hour.",
+          "sourceUrl": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
         }
       ]
     },
