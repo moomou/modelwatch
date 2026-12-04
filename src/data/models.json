@@ -1,6 +1,6 @@
 {
   "$schema": "./models.schema.json",
-  "lastVerified": "2026-12-03",
+  "lastVerified": "2026-12-04",
   "companies": [
     {
       "id": "openai",
@@ -1419,7 +1419,7 @@
       "category": "frontier",
       "access": "open-weights",
       "lifecycle": "active",
-      "summary": "Apache-2.0 open-weight dense and MoE flagship releases across Qwen 2.5, 3, 3.5, 3.6, and 3.8.",
+      "summary": "Apache-2.0 open-weight dense and MoE flagship releases across Qwen 2.5, 3, 3.5, 3.6, 3.8, and 4.",
       "releases": [
         {
           "version": "Qwen2.5-72B",
@@ -1456,6 +1456,12 @@
           "releasedAt": "2026-08-05",
           "highlights": "Open-weight companion distilled from the Qwen3.8 generation.",
           "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B"
+        },
+        {
+          "version": "Qwen4-35B-A3B",
+          "releasedAt": "2026-12-04",
+          "highlights": "Apache-2.0 multimodal 35B-A3B MoE with native 1M-token context and long-horizon agentic reasoning.",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b"
         }
       ]
     },

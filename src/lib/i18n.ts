@@ -250,7 +250,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'deepseek-v-pro': '完整開放權重的 DeepSeek V4 Pro 正式版旗艦檢查點。',
   'deepseek-v-flash': 'V4.1 世代強化學習升級版（1017），兼顧程式碼品質、執行速度與輸出效率。',
   'qwen-max': '通義千問 Qwen4 世代多模態旗艦正式全面開放（GA），整合圖文與影片理解、深度推理與複雜代理任務執行。',
-  'qwen-open': '源自 Qwen3.8 世代蒸餾的高效能 27B 開源權重模型。',
+  'qwen-open': '採用 35B 總參數、每 token 約激活 3B 的 Apache 2.0 多模態稀疏 MoE，原生支援 100 萬 token 上下文與長時程代理任務。',
   'qwen-plus-flash': '支援文字、視覺、音訊與影片即時理解的全模態 Flash 模型。',
   'mistral-large': '高達 1 兆參數（52B 激活）的稀疏 MoE 旗艦，並開放模型權重。',
   'mistral-workhorse': '128B 企業主力模型，與 Vibe 遠端程式代理同步推出。',
