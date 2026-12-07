@@ -212,6 +212,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'microsoft-phi': 'Microsoft Phi 與 Aion 輕量開源系列',
   'nvidia-nemotron': 'NVIDIA Nemotron 開源系列',
   'cohere-command': 'Cohere Command 企業系列',
+  'cohere-transcribe': 'Cohere Transcribe 語音轉錄系列',
 };
 
 const ZH_LIFECYCLE_NOTES: Record<string, string> = {
@@ -265,6 +266,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'microsoft-phi': '採 MIT 授權的 2.3B Windows 裝置端小型語言模型，支援 32K 上下文、多語生成與工具呼叫。',
   'nvidia-nemotron': '120B-A12B 視覺語言 Super 模型與 74B-A9B Bolt 高速模型。',
   'cohere-command': '採用 Apache 2.0 授權的 218B 稀疏 MoE，支援 48 種語言與視覺輸入。',
+  'cohere-transcribe': '採 Apache 2.0 授權的 2B 與 450M 開源權重語音辨識模型，支援 14 種語言、逐字時間戳記與自動語言偵測，英文錯誤率降低 30%。',
 };
 
 export function localizeTierLabel(tierLabel: string, locale: Locale): string {

@@ -2016,6 +2016,24 @@
           "sourceUrl": "https://cohere.com/blog/command-a-plus"
         }
       ]
+    },
+    {
+      "id": "cohere-transcribe",
+      "companyId": "cohere",
+      "name": "Cohere Transcribe",
+      "tierLabel": "Speech & Audio",
+      "category": "multimodal",
+      "access": "open-weights",
+      "lifecycle": "active",
+      "summary": "Open-weight multilingual ASR models for accurate, high-throughput transcription from cloud to edge.",
+      "releases": [
+        {
+          "version": "Cohere Transcribe 2 & Transcribe 2 Nano",
+          "releasedAt": "2026-12-07",
+          "highlights": "Apache-2.0 2B and 450M ASR models add word-level timestamps, automatic language detection, and 30% fewer English errors across 14 languages.",
+          "sourceUrl": "https://cohere.com/blog/transcribe-2"
+        }
+      ]
     }
   ]
 }

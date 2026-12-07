@@ -197,7 +197,7 @@ export function resolveModelLinks(
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-speech';
     } else if (line.id === 'mistral-voxtral') {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-text/streaming';
-    } else if (line.id === 'microsoft-transcribe') {
+    } else if (line.id === 'microsoft-transcribe' || line.id === 'cohere-transcribe') {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-text';
     } else {
       artificialAnalysisUrl =
