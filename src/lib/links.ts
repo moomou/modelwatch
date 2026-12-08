@@ -102,6 +102,7 @@ const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   'grok 3 mini': 'grok-3-mini',
 
   // Meta
+  'muse ember 1.1': 'muse-ember-1-1',
   'muse ember': 'muse-ember',
   'muse wonder': 'muse-wonder',
   'muse spark open (816b-a42b)': 'muse-spark-open',

@@ -936,7 +936,7 @@
       "category": "multimodal",
       "access": "proprietary",
       "lifecycle": "active",
-      "summary": "Conversational image and video generation models from Nano Banana to Gemini Omni Flash.",
+      "summary": "Conversational image and video generation models spanning Nano Banana and Gemini Omni releases.",
       "releases": [
         {
           "version": "Nano Banana (2.5 Flash Image)",
@@ -973,6 +973,12 @@
           "releasedAt": "2026-11-05",
           "highlights": "15s video generation, conversational video editing, and 30% lower cost.",
           "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog"
+        },
+        {
+          "version": "Nano Banana 3",
+          "releasedAt": "2026-12-08",
+          "highlights": "Adds native alpha transparency, layer decomposition, object segmentation, editable layered SVG output, and direct upsampling to 8K.",
+          "sourceUrl": "https://aistudio.google.com/docs/changelog#12-08-2026"
         }
       ]
     },
@@ -1190,6 +1196,12 @@
           "releasedAt": "2026-11-09",
           "highlights": "Latest Meta AI Research frontier model release.",
           "sourceUrl": "https://research.meta.ai/blog/muse-ember"
+        },
+        {
+          "version": "Muse Ember 1.1",
+          "releasedAt": "2026-12-08",
+          "highlights": "Improves agents, coding, and multimodal work at about half the cost per task, with more efficient context scaling to 1M tokens.",
+          "sourceUrl": "https://research.meta.ai/blog/muse-ember-1-1"
         }
       ]
     },
