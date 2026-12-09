@@ -101,11 +101,17 @@ export function filterAndSortLines(
       const zhName = localizeLineName(line, 'zh').toLowerCase();
       const zhTier = localizeTierLabel(line.tierLabel, 'zh').toLowerCase();
       const zhDesc = localizeCurrentHighlights(line, 'zh').toLowerCase();
+      const jaName = localizeLineName(line, 'ja').toLowerCase();
+      const jaTier = localizeTierLabel(line.tierLabel, 'ja').toLowerCase();
+      const jaDesc = localizeCurrentHighlights(line, 'ja').toLowerCase();
       if (
         !line.searchBlob.includes(q) &&
         !zhName.includes(q) &&
         !zhTier.includes(q) &&
-        !zhDesc.includes(q)
+        !zhDesc.includes(q) &&
+        !jaName.includes(q) &&
+        !jaTier.includes(q) &&
+        !jaDesc.includes(q)
       ) {
         return false;
       }
@@ -321,11 +327,7 @@ function renderGuideCard(
     line.typicalCycleDays !== null &&
     line.averageCycleDays !== null &&
     Math.abs(line.averageCycleDays - line.typicalCycleDays) >= 10
-      ? `<span class="row-sublabel">${escapeHtml(
-          locale === 'zh'
-            ? `${t.meanPrefix} ${line.averageCycleDays} 天`
-            : `${t.meanPrefix}: ${line.averageCycleDays}d`
-        )}</span>`
+      ? `<span class="row-sublabel">${escapeHtml(t.meanNote(line.averageCycleDays))}</span>`
       : '';
 
   const typicalRow =
@@ -456,8 +458,8 @@ function renderGuideCard(
             <div class="bg-bar-track bg-bar-track--primary">
               <div class="bg-bar-fill tone-bar--${tone}" style="width:${currentPct}%"></div>
               ${
-                typicalPct !== null
-                  ? `<span class="typical-pin" style="left:${typicalPct}%" title="${escapeHtml(t.typicalCycle)}: ${line.typicalCycleDays}d"></span>`
+                typicalPct !== null && line.typicalCycleDays !== null
+                  ? `<span class="typical-pin" style="left:${typicalPct}%" title="${escapeHtml(t.typicalPinTitle(line.typicalCycleDays))}"></span>`
                   : ''
               }
             </div>
@@ -657,10 +659,9 @@ export function renderTimelineView(
       const monthTitle = localizeMonthYear(`${monthKey}-01`, locale);
       const rows = items
         .map((ev) => {
-          const desc =
-            ev.release.isCurrent && locale === 'zh'
-              ? localizeCurrentHighlights(ev.line, 'zh')
-              : ev.release.highlights;
+          const desc = ev.release.isCurrent
+            ? localizeCurrentHighlights(ev.line, locale)
+            : ev.release.highlights;
           return `
             <div class="log-row">
               <div class="log-date">

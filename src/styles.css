@@ -40,6 +40,12 @@
     monospace;
 }
 
+html:lang(ja) {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter',
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic',
+    'Meiryo', sans-serif;
+}
+
 [data-theme='dark'] {
   color-scheme: dark;
   --bg-page: #101113;
@@ -399,6 +405,7 @@ code {
   background: var(--bg-card);
   font-size: 0.85rem;
   color: var(--ink-primary);
+  text-overflow: ellipsis;
 }
 
 .search-field input::placeholder {

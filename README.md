@@ -4,7 +4,7 @@ Live site: **https://paul.mou.dev/modelwatch/**
 
 Track how many days have passed since each major AI model line was updated, measured against its historical release cadence — across OpenAI, Anthropic, Google DeepMind, xAI, Meta, DeepSeek, Alibaba Qwen, Mistral AI, Moonshot AI (Kimi), Z.AI (GLM), MiniMax, Microsoft, NVIDIA, and Cohere.
 
-Includes full English (`EN`) and Chinese (`中文`) localization, plus direct links to official release posts, Artificial Analysis, and Arena leaderboards for every model.
+Includes full English (`EN`), Chinese (`中文`), and Japanese (`日本語`) localization, plus direct links to official release posts, Artificial Analysis, and Arena leaderboards for every model.
 
 ## Quick Start
 
@@ -44,7 +44,7 @@ npm run build
 
 ### Option 3: Autonomous Agent / Twice-Daily Cron Refresh
 
-Point any coding agent at `CRON_AGENT.md` for an end-to-end source-verified refresh (catalog + AA/Arena links + Chinese localization + tests + GitHub Pages deploy), or run the scheduled twice-daily wrapper (`0 8,20 * * *` UTC — `00:00` & `12:00 PST`) directly:
+Point any coding agent at `CRON_AGENT.md` for an end-to-end source-verified refresh (catalog + AA/Arena links + Chinese & Japanese localization + tests + GitHub Pages deploy), or run the scheduled twice-daily wrapper (`0 8,20 * * *` UTC — `00:00` & `12:00 PST`) directly:
 
 ```bash
 npm run cron:check    # Verify cron environment, auth, and catalog invariants

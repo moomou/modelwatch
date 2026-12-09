@@ -65,7 +65,7 @@ Every release added to `src/data/models.json` **must** have an exact `YYYY-MM-DD
 
 ---
 
-## 3. Update Catalog, Benchmark Links & Chinese (`中文`) i18n
+## 3. Update Catalog, Benchmark Links & Localization (`中文` + `日本語`)
 
 ### 3A. Add Confirmed Releases & Update `lastVerified`
 Use the CLI helper (auto-sorts chronologically, updates `lastVerified`, validates invariants, and rebuilds `dist/`):
@@ -91,12 +91,13 @@ curl -s -o /dev/null -w "%{http_code}\n" "https://artificialanalysis.ai/models/<
 - If it returns **`200`**, add `'<lowercase version>': '<candidate-slug>'` to `VERIFIED_AA_MODEL_SLUGS` in `src/lib/links.ts`.
 - If it returns **`404`**, do **not** guess a slug — `resolveModelLinks()` will automatically fall back to the verified HTTP-200 provider/modality page on `artificialanalysis.ai` and the matching `arena.ai/leaderboard/...` category.
 
-### 3C. Update Traditional Chinese Localization (`src/lib/i18n.ts`)
-Whenever a track's latest model, track `name`, `tierLabel`, or `lifecycleNote` changes, update `src/lib/i18n.ts` so the `中文` (`zh-Hant`) view stays 100% localized:
-- `ZH_CURRENT_HIGHLIGHTS['<lineId>']`: concise, natural Traditional Chinese summary of the new current release.
-- `ZH_LINE_NAMES['<lineId>']`: update if the track's English `name` changed or a new line was created.
-- `ZH_LIFECYCLE_NOTES['<lineId>']`: update if a line became `consolidated`.
-- Terminology rule: use natural Traditional Chinese technical phrasing; call the language "Chinese" / `中文` (never label the language "Taiwanese").
+### 3C. Update Traditional Chinese & Japanese Localization (`src/lib/i18n.ts`)
+Whenever a track's latest model, track `name`, `tierLabel`, or `lifecycleNote` changes, update **both** Traditional Chinese (`ZH_*`) and Japanese (`JA_*`) maps in `src/lib/i18n.ts` so the `中文` (`zh-Hant`) and `日本語` (`ja`) views stay 100% localized:
+- `ZH_CURRENT_HIGHLIGHTS['<lineId>']` & `JA_CURRENT_HIGHLIGHTS['<lineId>']`: concise, natural Traditional Chinese and Japanese summaries of the new current release.
+- `ZH_LINE_NAMES['<lineId>']` & `JA_LINE_NAMES['<lineId>']`: update if the track's English `name` changed or a new line was created.
+- `ZH_TIER_LABELS['<tierLabel>']` & `JA_TIER_LABELS['<tierLabel>']`: add if a new `tierLabel` was introduced.
+- `ZH_LIFECYCLE_NOTES['<lineId>']` & `JA_LIFECYCLE_NOTES['<lineId>']`: update if a line became `consolidated`.
+- Terminology rules: use natural Traditional Chinese technical phrasing (call the language "Chinese" / `中文`, never label it "Taiwanese") and natural Japanese technical phrasing (`オープンウェイト`, `推論`, `フラッグシップ`, etc.). `npm test` enforces complete `zh` and `ja` coverage on every tracked line.
 
 ---
 
@@ -110,7 +111,7 @@ npm test && npm run build
 
 All checks **must** pass with zero errors:
 1. `scripts/validate-data.mjs` (schema, chronology, no duplicate versions/dates, valid `https://` URLs)
-2. `vitest run` (`tests/cadence.test.ts` — UTC date math, cadence medians, link resolution, and complete Chinese localization across every line)
+2. `vitest run` (`tests/cadence.test.ts` — UTC date math, cadence medians, link resolution, and complete Chinese & Japanese localization across every line)
 3. `tsc --noEmit` & `vite build` (updates `dist/` in ~100ms)
 
 Also verify the local tailnet preview server on port `5188` is serving `dist/`:

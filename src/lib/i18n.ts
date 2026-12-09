@@ -1,18 +1,26 @@
 import { CadenceStatus, ComputedModelLine, LineLifecycle } from './cadence';
 
-export type Locale = 'en' | 'zh';
+export type Locale = 'en' | 'zh' | 'ja';
 
 const LOCALE_STORAGE_KEY = 'modelwatch-locale';
+
+export function normalizeLocaleParam(raw: string | null | undefined): Locale | null {
+  if (!raw) return null;
+  const lower = raw.trim().toLowerCase();
+  if (lower === 'zh' || lower.startsWith('zh-')) return 'zh';
+  if (lower === 'ja' || lower === 'jp' || lower.startsWith('ja-')) return 'ja';
+  if (lower === 'en' || lower.startsWith('en-')) return 'en';
+  return null;
+}
 
 export function detectInitialLocale(): Locale {
   try {
     const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get('lang');
-    if (urlLang === 'zh' || urlLang === 'zh-TW' || urlLang === 'zh-Hant') return 'zh';
-    if (urlLang === 'en') return 'en';
+    const fromUrl = normalizeLocaleParam(params.get('lang'));
+    if (fromUrl) return fromUrl;
 
-    const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (saved === 'zh' || saved === 'en') return saved;
+    const fromStorage = normalizeLocaleParam(localStorage.getItem(LOCALE_STORAGE_KEY));
+    if (fromStorage) return fromStorage;
   } catch {
     // ignore
   }
@@ -25,7 +33,8 @@ export function persistLocale(locale: Locale): void {
   } catch {
     // ignore
   }
-  document.documentElement.lang = locale === 'zh' ? 'zh-Hant' : 'en';
+  document.documentElement.lang =
+    locale === 'zh' ? 'zh-Hant' : locale === 'ja' ? 'ja' : 'en';
 }
 
 export const UI_STRINGS = {
@@ -53,7 +62,8 @@ export const UI_STRINGS = {
     daysUnitPlural: 'days',
     daysSinceRelease: 'Current age',
     typicalCycle: 'Typical cycle',
-    meanPrefix: 'Mean',
+    meanNote: (d: number) => `Mean: ${d}d`,
+    typicalPinTitle: (d: number) => `Typical cycle: ${d}d`,
     priorReleases: 'Prior releases',
     daysActiveSub: 'Days active',
     firstReleaseNote: 'First release in track — no prior cycle yet',
@@ -104,7 +114,8 @@ export const UI_STRINGS = {
     daysUnitPlural: '天',
     daysSinceRelease: '距今發佈',
     typicalCycle: '慣例週期',
-    meanPrefix: '平均',
+    meanNote: (d: number) => `平均 ${d} 天`,
+    typicalPinTitle: (d: number) => `慣例週期：${d} 天`,
     priorReleases: '歷代版本',
     daysActiveSub: '在位天數',
     firstReleaseNote: '此產品線首發版本，尚無歷史週期',
@@ -129,6 +140,58 @@ export const UI_STRINGS = {
     emptyReset: '顯示全部模型',
     footerMethodology: (asOf: string, releases: number, companies: number) =>
       `統計基準：${asOf} · 慣例週期採各產品線近 5 次版本間隔之中位數，避免單次極端間隔扭曲預期（涵蓋 ${companies} 間實驗室、${releases} 筆官方發佈紀錄）。`,
+    footerSourceLabel: 'GitHub',
+  },
+  ja: {
+    sitePath: '~/modelwatch',
+    siteTitle: 'AIモデルのリリース・更新周期',
+    siteSubtitle: '主要AIラボの最新モデル経過日数と過去の更新サイクルを一覧比較',
+    viewCards: 'カード',
+    viewTable: '一覧表',
+    viewTimeline: 'タイムライン',
+    allLabs: 'すべて',
+    searchPlaceholder: 'モデル・ラボ検索…',
+    sortByCompany: 'ラボ別に表示',
+    sortByRefreshDue: '更新時期が近い順',
+    sortByNewest: '新しいリリース順',
+    sortByOldest: '経過日数が長い順',
+    sortByFastest: '更新サイクルが短い順',
+    telemetryTracks: '系列',
+    telemetryLabs: 'ラボ',
+    telemetryJustReleased: '14日以内に公開',
+    telemetryRefreshWatch: '更新期・周期超過',
+    telemetryClearFilter: '絞り込み解除',
+    telemetryVerified: '最終確認',
+    daysUnitSingular: '日',
+    daysUnitPlural: '日',
+    daysSinceRelease: '経過日数',
+    typicalCycle: '標準周期',
+    meanNote: (d: number) => `平均 ${d}日`,
+    typicalPinTitle: (d: number) => `標準周期：${d}日`,
+    priorReleases: '歴代モデル',
+    daysActiveSub: '現役日数',
+    firstReleaseNote: '初回リリースのため過去周期データなし',
+    openWeightsTag: 'オープンウェイト',
+    linkReleasePost: '公式発表',
+    linkShortPost: '公式',
+    showFewer: '過去の履歴を折りたたむ',
+    expandMore: (n: number) => `+ 過去 ${n} 件のリリースを表示`,
+    tracksCount: (n: number) => `${n} 系列`,
+    tableColLab: 'ラボ',
+    tableColTrack: 'モデル系列',
+    tableColModel: '現行モデル・ベンチマーク',
+    tableColDays: '経過日数',
+    tableColTypical: '標準周期',
+    tableColComparison: '経過 / 標準',
+    tableColCadence: '更新ステージ',
+    timelineCurrentChip: '現行',
+    timelineToday: '本日',
+    timelineDaysAgo: (d: number) => `${d}日前`,
+    emptyTitle: '一致するモデル系列が見つかりません',
+    emptyBody: '検索キーワードを消去するか、「すべて」のラボを選択してください。',
+    emptyReset: 'すべてのモデルを表示',
+    footerMethodology: (asOf: string, releases: number, companies: number) =>
+      `集計基準日：${asOf} · 標準周期＝各系列の直近最大5回の更新間隔の中央値（極端な外れ値の影響を抑える算出法／${companies}ラボ・公式リリース${releases}件を検証済み）。`,
     footerSourceLabel: 'GitHub',
   },
 } as const;
@@ -269,19 +332,211 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'cohere-transcribe': '採 Apache 2.0 授權的 2B 與 450M 開源權重語音辨識模型，支援 14 種語言、逐字時間戳記與自動語言偵測，英文錯誤率降低 30%。',
 };
 
+const JA_TIER_LABELS: Record<string, string> = {
+  'Apex Frontier': '最上位フラッグシップ',
+  'Frontier Reasoning': 'フロンティア推論',
+  Frontier: 'フラッグシップ',
+  'Frontier MoE': 'フロンティア MoE',
+  'Open Frontier': 'オープン・フロンティア',
+  'Open Frontier MoE': 'オープン・フロンティア MoE',
+  'Open Flagship': 'オープン・フラッグシップ',
+  'Open Enterprise MoE': '企業向けオープン MoE',
+  'Balanced Workhorse': 'バランス型主力',
+  'High-Speed Workhorse': '高速主力モデル',
+  'Workhorse & Omni': '主力・オムニモーダル',
+  'Enterprise Workhorse': '企業向け主力',
+  'Enterprise Agentic': '企業向けエージェント',
+  'Fast & Compact': '高速・コンパクト',
+  'Fast Reasoning': '高速推論',
+  'Fast Open MoE': '高速オープン MoE',
+  'Fast Tier': '高速軽量クラス',
+  'Ultra-Low-Cost': '超低コスト',
+  'Compact Open Weights': '軽量オープンウェイト',
+  'Code & Security': 'コード・セキュリティ',
+  'Reasoning & Code': '推論・コーディング',
+  'Dedicated Reasoning': '特化型推論',
+  'Voice & Live API': '音声・リアルタイム API',
+  'Voice & Speech': '音声・対話',
+  'Speech & Audio': '音声・オーディオ',
+  'Multimodal Embeddings': 'マルチモーダル埋め込み',
+  'Image & Video Gen': '画像・動画生成',
+  'Interactive World Model': '対話型ワールドモデル',
+  'Open Weights': 'オープンウェイト',
+  'Classic Open Weights': '従来オープンウェイト',
+  'Mythos Apex Tier': 'Mythos 最上位クラス',
+};
+
+const JA_LINE_NAMES: Record<string, string> = {
+  'openai-flagship': 'GPT フラッグシップ (Astra / Pro)',
+  'openai-sol': 'GPT Sol 推論シリーズ',
+  'openai-terra': 'GPT Terra 主力シリーズ',
+  'openai-luna': 'GPT Luna / Mini 軽量シリーズ',
+  'openai-codex-cyber': 'GPT Codex & Cyber 特化シリーズ',
+  'openai-realtime': 'GPT Realtime 音声シリーズ',
+  'openai-oss': 'GPT-OSS オープンシリーズ',
+  'anthropic-fable': 'Claude Fable / Mythos 最上位シリーズ',
+  'anthropic-opus': 'Claude Opus フラッグシップ',
+  'anthropic-sonnet': 'Claude Sonnet 主力シリーズ',
+  'anthropic-haiku': 'Claude Haiku 高速シリーズ',
+  'google-gemini-pro': 'Gemini フラッグシップ (Pro / Argon / Carbon)',
+  'google-gemini-neon': 'Gemini Neon 先端推論シリーズ',
+  'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力',
+  'google-gemini-flash-lite': 'Gemini Flash-Lite 軽量シリーズ',
+  'google-gemini-live': 'Gemini Live・同時通訳シリーズ',
+  'google-gemma': 'Gemma オープンシリーズ',
+  'google-nano-banana': 'Nano Banana & Omni 画像・動画生成',
+  'google-genie': 'Genie 対話型ワールドモデル',
+  'xai-grok-flagship': 'Grok フラッグシップ',
+  'xai-grok-fast': 'Grok Fast / Mini シリーズ',
+  'xai-grok-voice': 'Grok Voice 音声シリーズ',
+  'meta-muse-frontier': 'Muse フラッグシップ (Spark / Wonder / Ember)',
+  'meta-muse-open': 'Muse Open オープンシリーズ',
+  'meta-llama': 'Llama オープンシリーズ',
+  'deepseek-v-pro': 'DeepSeek Vシリーズ フラッグシップ',
+  'deepseek-v-flash': 'DeepSeek Vシリーズ Flash',
+  'deepseek-r-series': 'DeepSeek Rシリーズ 推論',
+  'qwen-max': 'Qwen Max フラッグシップ',
+  'qwen-open': 'Qwen オープンウェイト',
+  'qwen-plus-flash': 'Qwen Plus & Flash シリーズ',
+  'mistral-large': 'Mistral Large フラッグシップ',
+  'mistral-workhorse': 'Mistral Medium & Small シリーズ',
+  'mistral-voxtral': 'Voxtral 音声シリーズ',
+  'mistral-embed': 'Mistral マルチモーダル埋め込み',
+  'moonshot-kimi': 'Kimi Kシリーズ',
+  'zai-glm-flagship': 'GLM フラッグシップ',
+  'zai-glm-flash': 'GLM Flash & Turbo シリーズ',
+  'minimax-m': 'MiniMax Mシリーズ',
+  'microsoft-mai': 'Microsoft MAI シリーズ',
+  'microsoft-transcribe': 'Microsoft MAI Transcribe 音声認識',
+  'microsoft-phi': 'Microsoft Phi & Aion 軽量オープン',
+  'nvidia-nemotron': 'NVIDIA Nemotron オープンシリーズ',
+  'cohere-command': 'Cohere Command 企業向けシリーズ',
+  'cohere-transcribe': 'Cohere Transcribe 音声認識',
+};
+
+const JA_LIFECYCLE_NOTES: Record<string, string> = {
+  'xai-grok-fast':
+    '単体の Fast モデルは2026年5月に廃止され、推論強度の切り替え機能として主力の Grok 4.6 以降へ統合されました。',
+  'meta-llama':
+    'Meta は2026年よりオープンウェイト開発の主軸を新世代の Muse Open シリーズ（Muse Glimmer・Muse Spark Open）へ移行しました。',
+  'deepseek-r-series':
+    '深い思考モードは DeepSeek V3.1・V3.2 および V4 Pro/Flash に直接統合されており、単体の R2 は未公開です。',
+};
+
+const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
+  'openai-flagship':
+    '105万トークン対応の最上位フラッグシップ（100万トークンあたり$8/$40）。Responses API のマルチエージェント委譲とバックグラウンド割引処理に対応。',
+  'openai-sol':
+    '105万トークン対応の推論・コーディング主力モデル（100万トークンあたり$2/$10）。日常のソフトウェア開発や大規模マルチエージェント連携に最適。',
+  'openai-terra':
+    '視覚推論、高精度なコンピュータ操作（Computer Use）、自然な文章生成能力を強化。',
+  'openai-luna':
+    'GPT-6 世代の学習技術を導入し、応答速度とコスト効率を大幅に高めた軽量モデル。',
+  'openai-codex-cyber':
+    'GPT-6 世代の防御的サイバーセキュリティ監査およびバイナリ・ソースコード脆弱性解析に特化。',
+  'openai-realtime':
+    '多言語発音・アクセントの一貫性と文字起こし精度を向上し、全二重音声対話でのバックエンド委譲を強化。',
+  'openai-oss':
+    'GPT-2 以来初となる OpenAI 公式の Apache 2.0 オープンウェイト推論言語モデル。',
+  'anthropic-fable':
+    'トークン単価を引き下げつつ、出力生成速度を最大30%高速化した最上位モデル。',
+  'anthropic-opus':
+    '大半のタスクで Fable 5.1 に匹敵する性能を維持しながら、標準的な実行コストを約40%削減。',
+  'anthropic-sonnet':
+    'コーディング、ツール呼び出し、コンピュータ操作を強化した5.5世代の主力モデル。',
+  'anthropic-haiku':
+    'サブエージェント並列実行やリアルタイム処理向けに設計された5.5世代の高速モデル。',
+  'google-gemini-pro':
+    '長時間自律エージェントや科学研究に強い DeepMind 最高峰の推論フラッグシップが API 一般提供（GA）。',
+  'google-gemini-neon':
+    'フロンティア級の推論力と高速な処理完了を両立し、高頻度の複雑な開発・知識労働・科学タスクに最適化。',
+  'google-gemini-flash':
+    '100万トークン統合コンテキストと長文出力、最大 xhigh の4段階思考レベルを備え、Gemini 3.8 Flash を継ぐ高速主力。',
+  'google-gemini-flash-lite':
+    '従来の 2.5 Flash トラフィックを引き継ぐ、高スループット・超低コストの標準軽量モデル。',
+  'google-gemini-live':
+    '低遅延対話とバックグラウンド推論を統合し、70以上の言語でのリアルタイム音声翻訳と2,000種超の音声に対応。',
+  'google-gemma':
+    '単一 GPU で稼働する12Bサイズに統合型マルチモーダル構造を収めたオープンウェイトモデル。',
+  'google-nano-banana':
+    'ネイティブ透過アルファ、レイヤー分解、物体セグメンテーション、編集可能な階層SVG出力、8K直接アップスケールに対応。',
+  'google-genie':
+    '同期ステレオ音声付きで 720p・24fps の世界をリアルタイム操作・生成できる対話型ワールドモデル。',
+  'xai-grok-flagship':
+    'コーディング性能とエージェントのツール呼び出し精度を一段と高めた xAI 現行フラッグシップ。',
+  'xai-grok-fast':
+    '200万トークンコンテキストを備えた低遅延ツール呼び出し特化エージェントモデル。',
+  'xai-grok-voice':
+    '表現力豊かな第3世代マルチモーダル・リアルタイム音声対話アーキテクチャ。',
+  'meta-muse-frontier':
+    'エージェント、コーディング、マルチモーダル性能を向上しつつタスク当たりコストを約半減し、100万トークン長文処理も効率化。',
+  'meta-muse-open':
+    '総パラメータ816B（活性42B）の疎な MoE 構造を採用し、Hugging Face で公開されたオープン最上位モデル。',
+  'meta-llama':
+    'Scout で最大1,000万トークンのコンテキストに対応するネイティブマルチモーダル MoE モデル。',
+  'deepseek-v-pro':
+    '完全オープンウェイトで一般公開された DeepSeek V4 Pro フラッグシップチェックポイント。',
+  'deepseek-v-flash':
+    '強化学習を拡充した 1017 更新版で、コード品質・実行速度・出力効率を改善。',
+  'deepseek-r-series':
+    '思考精度と JSON 構造化出力を強化し、ハルシネーション率を低減した推論特化モデル。',
+  'qwen-max':
+    'Alibaba の Qwen4 世代マルチモーダル・フラッグシップが世界の Model Studio エンドポイントで一般提供開始。',
+  'qwen-open':
+    '総35B・活性3Bの Apache 2.0 マルチモーダル MoE。ネイティブ100万トークン文脈と長期エージェント推論に対応。',
+  'qwen-plus-flash':
+    'テキスト・画像・音声・動画をリアルタイム理解するオムニモーダル Flash モデル。',
+  'mistral-large':
+    '総1兆パラメータ（活性52B）の疎な MoE フラッグシップをオープンウェイトで公開。',
+  'mistral-workhorse':
+    'リモート開発エージェント「Vibe」と同時に投入された128Bの企業向け主力モデル。',
+  'mistral-voxtral':
+    '文字起こし・リアルタイム音声対話・自然な音声合成を統合した第3世代オーディオモデル群。',
+  'mistral-embed':
+    '画像・動画・多言語テキストを共通の1,024次元埋め込み空間へ統合する1.24Bオープンウェイトモデル。',
+  'moonshot-kimi':
+    'オープンウェイト首位クラスの評価を獲得した K3.1 Pro エージェント・開発向けフラッグシップ。',
+  'zai-glm-flagship':
+    '28層を2反復再利用する初の Loop Transformer フラッグシップ。パラメータを増やさず100万トークン長文開発と推論を深化。',
+  'zai-glm-flash':
+    'GLM-5.3 と対になる高スループット・低遅延の軽量モデル。',
+  'minimax-m':
+    '総2.74兆（活性66B）のネイティブマルチモーダル MoE。100万トークン文脈と MSA2 疎アテンションで最前線の開発・エージェント性能を実現。',
+  'microsoft-mai':
+    'Ignite 2026 で発表された MAI Code 2 / Code 2 Flash / Cyber 2 Flash（出力コスト86%減）スイート。Copilot と MDASH に展開。',
+  'microsoft-transcribe':
+    '65言語対応の音声認識パブリックプレビュー。キーワード補正と話者分離を備え、1時間の音声を6秒未満で処理。',
+  'microsoft-phi':
+    'MIT ライセンスの Windows オンデバイス向け 2.3B 軽量モデル。32K 文脈、多言語生成、ツール呼び出しに対応。',
+  'nvidia-nemotron':
+    '120B-A12B の視覚言語モデル Super と、高速応答に特化した 74B-A9B の Bolt を展開。',
+  'cohere-command':
+    'Apache 2.0 ライセンスで公開された48言語・視覚入力対応の218B 疎 MoE モデル。',
+  'cohere-transcribe':
+    'Apache 2.0 公開の 2B / 450M 音声認識モデル。14言語で単語単位タイムスタンプと自動言語判定を備え、英語誤認識率を30%削減。',
+};
+
 export function localizeTierLabel(tierLabel: string, locale: Locale): string {
   if (locale === 'en') return tierLabel;
+  if (locale === 'ja') return JA_TIER_LABELS[tierLabel] ?? tierLabel;
   return ZH_TIER_LABELS[tierLabel] ?? tierLabel;
 }
 
 export function localizeLineName(line: ComputedModelLine, locale: Locale): string {
   if (locale === 'en') return line.name;
+  if (locale === 'ja') return JA_LINE_NAMES[line.id] ?? line.name;
   return ZH_LINE_NAMES[line.id] ?? line.name;
 }
 
 export function localizeCurrentHighlights(line: ComputedModelLine, locale: Locale): string {
   if (locale === 'en') {
     return line.lifecycleNote ?? line.currentRelease.highlights;
+  }
+  if (locale === 'ja') {
+    if (line.lifecycleNote && JA_LIFECYCLE_NOTES[line.id]) {
+      return JA_LIFECYCLE_NOTES[line.id];
+    }
+    return JA_CURRENT_HIGHLIGHTS[line.id] ?? line.lifecycleNote ?? line.currentRelease.highlights;
   }
   if (line.lifecycleNote && ZH_LIFECYCLE_NOTES[line.id]) {
     return ZH_LIFECYCLE_NOTES[line.id];
@@ -332,6 +587,42 @@ export function localizeStatus(
     };
   }
 
+  if (locale === 'ja') {
+    if (lifecycle === 'consolidated') {
+      return { label: '統合済み', expectation: '後継系列へ移行' };
+    }
+    if (daysSinceRelease <= 14) {
+      return {
+        label: 'リリース直後',
+        expectation: typicalCycleDays !== null ? `標準周期 約${typicalCycleDays}日` : '新規公開',
+      };
+    }
+    if (typicalCycleDays === null) {
+      return { label: '初代リリース', expectation: '過去周期なし' };
+    }
+
+    const delta = daysSinceRelease - typicalCycleDays;
+    if (status === 'fresh') {
+      return { label: '周期序盤', expectation: `次回目安まで約${Math.abs(delta)}日` };
+    }
+    if (status === 'mid-cycle') {
+      return { label: '周期中盤', expectation: `次回目安まで約${Math.abs(delta)}日` };
+    }
+    if (status === 'due-soon') {
+      const exp =
+        delta < 0
+          ? `~${typicalCycleDays}日周期まで残り約${Math.abs(delta)}日`
+          : delta === 0
+            ? `ちょうど標準~${typicalCycleDays}日目`
+            : `標準~${typicalCycleDays}日を+${delta}日経過`;
+      return { label: '更新目安期', expectation: exp };
+    }
+    return {
+      label: '標準周期超過',
+      expectation: `標準~${typicalCycleDays}日を+${delta}日超過`,
+    };
+  }
+
   // Traditional Chinese
   if (lifecycle === 'consolidated') {
     return { label: '已整合', expectation: '已由新系列接替' };
@@ -370,7 +661,7 @@ export function localizeStatus(
 
 export function localizeDate(isoDate: string, locale: Locale): string {
   const [y, m, d] = isoDate.split('-').map(Number);
-  if (locale === 'zh') {
+  if (locale === 'zh' || locale === 'ja') {
     return `${y}年${m}月${d}日`;
   }
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -379,7 +670,7 @@ export function localizeDate(isoDate: string, locale: Locale): string {
 
 export function localizeMonthYear(isoDate: string, locale: Locale): string {
   const [y, m] = isoDate.split('-');
-  if (locale === 'zh') {
+  if (locale === 'zh' || locale === 'ja') {
     return `${y}.${m}`;
   }
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

@@ -11,12 +11,21 @@ import {
 } from '../src/lib/cadence';
 import {
   localizeCurrentHighlights,
+  localizeDate,
   localizeLineName,
+  localizeMonthYear,
   localizeStatus,
   localizeTierLabel,
+  normalizeLocaleParam,
 } from '../src/lib/i18n';
 import { resolveModelLinks } from '../src/lib/links';
-import { filterAndSortLines, FilterState } from '../src/ui/render';
+import {
+  filterAndSortLines,
+  FilterState,
+  renderCardsView,
+  renderMatrixView,
+  renderTimelineView,
+} from '../src/ui/render';
 import { validateCatalog } from '../scripts/validate-data.mjs';
 
 describe('UTC calendar date math', () => {
@@ -194,11 +203,18 @@ describe('Catalog data quality & filter behavior', () => {
     );
   });
 
-  it('provides complete Chinese (zh) localization and supports Chinese search queries', () => {
-    const { lines } = computeCatalogMetrics(
-      catalogJson as ModelCatalog,
-      '2026-11-12'
-    );
+  it('provides complete Chinese (zh) and Japanese (ja) localization and supports CJK search queries', () => {
+    const { lines, companies, summary } = computeCatalogMetrics(catalogJson as ModelCatalog);
+
+    expect(normalizeLocaleParam('ja')).toBe('ja');
+    expect(normalizeLocaleParam('jp')).toBe('ja');
+    expect(normalizeLocaleParam('JA-JP')).toBe('ja');
+    expect(normalizeLocaleParam('zh-Hant')).toBe('zh');
+    expect(normalizeLocaleParam('en-US')).toBe('en');
+    expect(normalizeLocaleParam('de')).toBeNull();
+
+    expect(localizeDate('2026-12-09', 'ja')).toBe('2026年12月9日');
+    expect(localizeMonthYear('2026-12-09', 'ja')).toBe('2026.12');
 
     for (const line of lines) {
       const zhName = localizeLineName(line, 'zh');
@@ -213,14 +229,34 @@ describe('Catalog data quality & filter behavior', () => {
       );
 
       expect(zhName.length).toBeGreaterThan(2);
+      expect(zhName).not.toBe(line.name);
       expect(/[\u4e00-\u9fff]/.test(zhTier)).toBe(true);
       expect(/[\u4e00-\u9fff]/.test(zhDesc)).toBe(true);
       expect(/[\u4e00-\u9fff]/.test(zhStatus.label)).toBe(true);
       expect(/[\u4e00-\u9fff]/.test(zhStatus.expectation)).toBe(true);
+
+      const jaName = localizeLineName(line, 'ja');
+      const jaTier = localizeTierLabel(line.tierLabel, 'ja');
+      const jaDesc = localizeCurrentHighlights(line, 'ja');
+      const jaStatus = localizeStatus(
+        line.status,
+        line.lifecycle,
+        line.daysSinceRelease,
+        line.typicalCycleDays,
+        'ja'
+      );
+
+      expect(jaName.length).toBeGreaterThan(2);
+      expect(jaName).not.toBe(line.name);
+      expect(/[\u3040-\u30ff\u4e00-\u9fff]/.test(jaName)).toBe(true);
+      expect(/[\u3040-\u30ff\u4e00-\u9fff]/.test(jaTier)).toBe(true);
+      expect(/[\u3040-\u30ff]/.test(jaDesc)).toBe(true);
+      expect(/[\u3040-\u30ff\u4e00-\u9fff]/.test(jaStatus.label)).toBe(true);
+      expect(/[\u3040-\u30ff\u4e00-\u9fff]/.test(jaStatus.expectation)).toBe(true);
     }
 
-    const openMatches = filterAndSortLines(lines, {
-      query: '開源',
+    const baseFilter: FilterState = {
+      query: '',
       companyId: 'all',
       category: 'all',
       access: 'all',
@@ -228,7 +264,22 @@ describe('Catalog data quality & filter behavior', () => {
       sort: 'company',
       view: 'cards',
       hideConsolidated: false,
-    });
-    expect(openMatches.length).toBeGreaterThan(10);
+    };
+
+    const zhOpenMatches = filterAndSortLines(lines, { ...baseFilter, query: '開源' });
+    expect(zhOpenMatches.length).toBeGreaterThan(10);
+
+    const jaOpenMatches = filterAndSortLines(lines, { ...baseFilter, query: 'オープン' });
+    expect(jaOpenMatches.length).toBeGreaterThan(10);
+
+    const jaSpeechMatches = filterAndSortLines(lines, { ...baseFilter, query: '音声認識' });
+    expect(jaSpeechMatches.length).toBeGreaterThanOrEqual(2);
+
+    const matrixHtml = renderMatrixView(lines, 'ja');
+    const cardsHtml = renderCardsView(lines, companies, baseFilter, new Set(), 'ja');
+    const timelineHtml = renderTimelineView(lines, summary.asOfDate, 'ja');
+    expect(matrixHtml).toContain('現行モデル・ベンチマーク');
+    expect(cardsHtml).toContain('標準周期');
+    expect(timelineHtml).toContain('公式発表');
   });
 });

@@ -158,6 +158,7 @@ function renderShell(): void {
           <div class="seg-control" role="group" aria-label="Language">
             <button type="button" class="seg-item ${locale === 'en' ? 'is-active' : ''}" data-lang="en">EN</button>
             <button type="button" class="seg-item ${locale === 'zh' ? 'is-active' : ''}" data-lang="zh">中文</button>
+            <button type="button" class="seg-item ${locale === 'ja' ? 'is-active' : ''}" data-lang="ja">日本語</button>
           </div>
 
           <button
