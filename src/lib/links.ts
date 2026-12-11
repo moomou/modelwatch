@@ -12,6 +12,7 @@ export interface ExternalModelLinks {
  */
 const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   // OpenAI
+  'gpt-6.3 astra': 'gpt-6-3-astra',
   'gpt-6.2 astra': 'gpt-6-2-astra',
   'gpt-6 astra': 'gpt-6-astra',
   'gpt-6.2 sol': 'gpt-6-2-sol',

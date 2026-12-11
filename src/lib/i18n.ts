@@ -289,7 +289,8 @@ const ZH_LIFECYCLE_NOTES: Record<string, string> = {
 };
 
 const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
-  'openai-flagship': '1.05M 上下文頂尖旗艦（$8/$40 每百萬 token），支援 Responses API 多代理委派與背景批次折扣視窗。',
+  'openai-flagship':
+    '具備 105 萬 token 上下文，新增原生音訊理解、模型自主選段的影片檢視，以及最長 24 小時的持續推理，強化複雜程式開發、設計與研究工作。',
   'openai-sol': '1.05M 上下文推理與程式開發主力（$2/$10 每百萬 token），專為日常軟體工程與多代理大規模協作打造。',
   'openai-terra': '升級視覺推理、精準電腦操作（Computer Use）與自然寫作能力。',
   'openai-luna': '導入 GPT-6 世代訓練技術的高速、低成本輕量首選。',
@@ -428,7 +429,7 @@ const JA_LIFECYCLE_NOTES: Record<string, string> = {
 
 const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'openai-flagship':
-    '105万トークン対応の最上位フラッグシップ（100万トークンあたり$8/$40）。Responses API のマルチエージェント委譲とバックグラウンド割引処理に対応。',
+    '105万トークンのコンテキストに加え、音声のネイティブ理解、モデル主導の動画区間解析、最大24時間の持続推論に対応し、複雑なコーディング・設計・調査を強化。',
   'openai-sol':
     '105万トークン対応の推論・コーディング主力モデル（100万トークンあたり$2/$10）。日常のソフトウェア開発や大規模マルチエージェント連携に最適。',
   'openai-terra':

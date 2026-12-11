@@ -9,7 +9,7 @@
       "country": "US",
       "website": "https://openai.com",
       "accent": "#10a37f",
-      "summary": "Frontier GPT-6.2 Astra/Sol, GPT-6.1 Terra, GPT-6 Luna tiers, Codex/Cyber specialists, and Realtime voice models."
+      "summary": "Frontier GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna tiers, Codex/Cyber specialists, and Realtime voice models."
     },
     {
       "id": "anthropic",
@@ -138,7 +138,7 @@
       "category": "frontier",
       "access": "proprietary",
       "lifecycle": "active",
-      "summary": "OpenAI's highest-intelligence frontier model tier, evolving from GPT-4 and Pro editions into GPT-6.2 Astra.",
+      "summary": "OpenAI's highest-intelligence frontier model tier, evolving from GPT-4 and Pro editions into GPT-6.3 Astra.",
       "releases": [
         {
           "version": "GPT-4",
@@ -199,6 +199,12 @@
           "releasedAt": "2026-11-17",
           "highlights": "1.05M-context apex flagship ($8/$40 per 1M) with Multi-agent Responses API delegation and background completion windows.",
           "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+        },
+        {
+          "version": "GPT-6.3 Astra",
+          "releasedAt": "2026-12-11",
+          "highlights": "1.05M-context flagship adds native audio understanding, agent-selected video inspection, and up to 24-hour persistent reasoning for complex coding, design, and research.",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
         }
       ]
     },
