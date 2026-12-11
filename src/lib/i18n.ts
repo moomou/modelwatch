@@ -247,6 +247,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力系列',
   'google-gemini-flash-lite': 'Gemini Flash-Lite 輕量系列',
   'google-gemini-live': 'Gemini Live 與即時翻譯系列',
+  'google-gemini-transcribe': 'Gemini Transcribe 語音轉錄系列',
   'google-gemma': 'Gemma 開源系列',
   'google-nano-banana': 'Nano Banana 與 Omni 影音生成',
   'google-genie': 'Genie 互動世界模型',
@@ -304,6 +305,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-gemini-flash': '具備 1M 統一上下文與長輸出、支援四段推理深度（含 xhigh），正式接替 Gemini 3.8 Flash 成為高速代理主力。',
   'google-gemini-flash-lite': '超高吞吐量、極低單價預設模型，承接原 2.5 Flash 流量。',
   'google-gemini-live': '整合低延遲即時對話與背景深度推理，支援 70 多種語言的語音對語音翻譯及 2,000 多種預設語音。',
+  'google-gemini-transcribe': '支援最長 8 小時錄音、93 種語言、逐字時間戳記與 8 人說話者分離；Live 版本提供 88 種語言的低延遲串流轉錄。',
   'google-gemma': '單張 GPU 即可部署的 12B 統一多模態開源架構。',
   'google-nano-banana': '支援原生 Alpha 透明背景、圖層拆解、物件分割與可編輯分層 SVG，並可直接升頻至 8K。',
   'google-genie': '可即時操控的 720p 互動世界生成模型，以 24 fps 串流畫面並同步產生立體聲音訊。',
@@ -383,6 +385,7 @@ const JA_LINE_NAMES: Record<string, string> = {
   'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力',
   'google-gemini-flash-lite': 'Gemini Flash-Lite 軽量シリーズ',
   'google-gemini-live': 'Gemini Live・同時通訳シリーズ',
+  'google-gemini-transcribe': 'Gemini Transcribe 音声認識',
   'google-gemma': 'Gemma オープンシリーズ',
   'google-nano-banana': 'Nano Banana & Omni 画像・動画生成',
   'google-genie': 'Genie 対話型ワールドモデル',
@@ -456,6 +459,8 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '従来の 2.5 Flash トラフィックを引き継ぐ、高スループット・超低コストの標準軽量モデル。',
   'google-gemini-live':
     '低遅延対話とバックグラウンド推論を統合し、70以上の言語でのリアルタイム音声翻訳と2,000種超の音声に対応。',
+  'google-gemini-transcribe':
+    '最大8時間・93言語の音声を文字起こしし、単語単位のタイムスタンプと8話者の分離に対応。Live版は88言語を低遅延でストリーミング認識。',
   'google-gemma':
     '単一 GPU で稼働する12Bサイズに統合型マルチモーダル構造を収めたオープンウェイトモデル。',
   'google-nano-banana':

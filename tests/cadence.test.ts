@@ -197,10 +197,12 @@ describe('Catalog data quality & filter behavior', () => {
       catalogJson as ModelCatalog,
       '2026-12-03'
     ).lines;
-    const transcribe = currentLines.find((line) => line.id === 'microsoft-transcribe')!;
-    expect(resolveModelLinks(transcribe, transcribe.currentRelease).artificialAnalysisUrl).toBe(
-      'https://artificialanalysis.ai/speech-to-text'
-    );
+    for (const lineId of ['google-gemini-transcribe', 'microsoft-transcribe']) {
+      const transcribe = currentLines.find((line) => line.id === lineId)!;
+      expect(resolveModelLinks(transcribe, transcribe.currentRelease).artificialAnalysisUrl).toBe(
+        'https://artificialanalysis.ai/speech-to-text'
+      );
+    }
   });
 
   it('provides complete Chinese (zh) and Japanese (ja) localization and supports CJK search queries', () => {

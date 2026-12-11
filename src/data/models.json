@@ -1,6 +1,6 @@
 {
   "$schema": "./models.schema.json",
-  "lastVerified": "2026-12-10",
+  "lastVerified": "2026-12-11",
   "companies": [
     {
       "id": "openai",
@@ -27,7 +27,7 @@
       "country": "US",
       "website": "https://deepmind.google",
       "accent": "#4285f4",
-      "summary": "Gemini 4 Carbon, Neon, Hydrogen & Live models, Gemma open weights, Nano Banana / Omni, and Genie interactive worlds."
+      "summary": "Gemini 4 Carbon, Neon, Hydrogen, Live & Transcribe models, Gemma open weights, Nano Banana / Omni, and Genie interactive worlds."
     },
     {
       "id": "xai",
@@ -883,6 +883,24 @@
           "releasedAt": "2026-12-02",
           "highlights": "Unified low-latency dialogue and background reasoning with 70+ language speech translation and 2,000+ preset voices.",
           "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-audio/"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-transcribe",
+      "companyId": "google",
+      "name": "Gemini Transcribe",
+      "tierLabel": "Speech & Audio",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Google's batch and real-time multilingual speech-to-text models for long-form audio, telephony, diarization, and voice editing.",
+      "releases": [
+        {
+          "version": "Gemini Transcribe 1 & Gemini Transcribe Live 1",
+          "releasedAt": "2026-12-10",
+          "highlights": "Batch transcription supports up to 8 hours, 93 languages, word-level timestamps, 8-speaker diarization, and custom vocabulary; Live adds low-latency streaming across 88 languages.",
+          "sourceUrl": "https://aistudio.google.com/docs/changelog#12-10-2026"
         }
       ]
     },
