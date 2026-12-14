@@ -1,6 +1,6 @@
 {
   "$schema": "./models.schema.json",
-  "lastVerified": "2026-12-13",
+  "lastVerified": "2026-12-14",
   "companies": [
     {
       "id": "openai",
