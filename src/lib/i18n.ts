@@ -315,7 +315,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'meta-muse-frontier': 'Muse Ember 1.1 強化代理、程式設計與多模態工作，單次任務成本約減半，並支援更高效率的 100 萬 token 長上下文。',
   'meta-muse-open': '於 Hugging Face 開源的 816B（42B 激活）稀疏 MoE 旗艦模型。',
   'deepseek-v-pro': '完整開放權重的 DeepSeek V4 Pro 正式版旗艦檢查點。',
-  'deepseek-v-flash': 'V4.1 世代強化學習升級版（1017），兼顧程式碼品質、執行速度與輸出效率。',
+  'deepseek-v-flash':
+    'DeepSeek-V4.1-Flash-1214 透過平行工具呼叫縮短長時程代理任務的端到端時間，並提升程式設計、電腦操作與研究數學能力。',
   'qwen-max': '通義千問 Qwen4 世代多模態旗艦正式全面開放（GA），整合圖文與影片理解、深度推理與複雜代理任務執行。',
   'qwen-open': '採用 35B 總參數、每 token 約激活 3B 的 Apache 2.0 多模態稀疏 MoE，原生支援 100 萬 token 上下文與長時程代理任務。',
   'qwen-plus-flash': '支援文字、視覺、音訊與影片即時理解的全模態 Flash 模型。',
@@ -483,7 +484,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'deepseek-v-pro':
     '完全オープンウェイトで一般公開された DeepSeek V4 Pro フラッグシップチェックポイント。',
   'deepseek-v-flash':
-    '強化学習を拡充した 1017 更新版で、コード品質・実行速度・出力効率を改善。',
+    'DeepSeek-V4.1-Flash-1214 は並列ツール呼び出しで長時間エージェントタスクの完了時間を短縮し、コーディング、コンピューター操作、研究数学の性能を向上。',
   'deepseek-r-series':
     '思考精度と JSON 構造化出力を強化し、ハルシネーション率を低減した推論特化モデル。',
   'qwen-max':

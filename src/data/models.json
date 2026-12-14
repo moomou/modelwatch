@@ -1371,6 +1371,12 @@
           "releasedAt": "2026-10-17",
           "highlights": "RL-trained 1017 upgrade improving coding, runtime speed, and output efficiency.",
           "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "version": "DeepSeek-V4.1-Flash-1214",
+          "releasedAt": "2026-12-14",
+          "highlights": "Improves coding, computer use, research math, and long-horizon agent speed with parallel tool calls.",
+          "sourceUrl": "https://api-docs.deepseek.com/updates/#date-2026-12-14"
         }
       ]
     },
