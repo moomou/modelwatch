@@ -1025,6 +1025,24 @@
       ]
     },
     {
+      "id": "google-lyria",
+      "companyId": "google",
+      "name": "Lyria Music Generation",
+      "tierLabel": "Music Generation",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Google's full-length music generation and editing line for text prompts, instrumental references, and iterative song or stem edits.",
+      "releases": [
+        {
+          "version": "Lyria 4",
+          "releasedAt": "2026-12-15",
+          "highlights": "Generates and edits 48 kHz stereo songs up to five minutes with instrumental references, multi-turn section and stem edits, and automatic SynthID and C2PA provenance.",
+          "sourceUrl": "https://aistudio.google.com/docs/changelog#12-15-2026"
+        }
+      ]
+    },
+    {
       "id": "xai-grok-flagship",
       "companyId": "xai",
       "name": "Grok Flagship",
