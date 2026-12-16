@@ -1,6 +1,6 @@
 {
   "$schema": "./models.schema.json",
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-16",
   "companies": [
     {
       "id": "openai",
@@ -27,7 +27,7 @@
       "country": "US",
       "website": "https://deepmind.google",
       "accent": "#4285f4",
-      "summary": "Gemini 4 Carbon, Neon, Hydrogen, Live & Transcribe models, Gemma open weights, Nano Banana / Omni, and Genie interactive worlds."
+      "summary": "Gemini 4 Carbon, Neon, Hydrogen, Live, Transcribe & Decision models, plus Gemma open weights, Nano Banana / Omni, Genie interactive worlds, and Lyria music generation."
     },
     {
       "id": "xai",
@@ -1038,6 +1038,24 @@
           "version": "Lyria 4",
           "releasedAt": "2026-12-15",
           "highlights": "Generates and edits 48 kHz stereo songs up to five minutes with instrumental references, multi-turn section and stem edits, and automatic SynthID and C2PA provenance.",
+          "sourceUrl": "https://aistudio.google.com/docs/changelog#12-15-2026"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-decision",
+      "companyId": "google",
+      "name": "Gemini Decision",
+      "tierLabel": "Decision & Classification",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Google's zero-output multimodal decision models for calibrated routing, classification, policy checks, and rubric scoring.",
+      "releases": [
+        {
+          "version": "Gemini Decision 2",
+          "releasedAt": "2026-12-15",
+          "highlights": "Evaluates up to 1,000 yes/no, choice, or rubric questions over text, images, video, audio, and PDFs in one pass, returning calibrated probabilities with zero output tokens.",
           "sourceUrl": "https://aistudio.google.com/docs/changelog#12-15-2026"
         }
       ]

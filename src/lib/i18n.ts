@@ -226,6 +226,7 @@ const ZH_TIER_LABELS: Record<string, string> = {
   'Image & Video Gen': '影像與影片生成',
   'Interactive World Model': '互動世界模型',
   'Music Generation': '音樂生成',
+  'Decision & Classification': '決策與分類',
   'Open Weights': '開源權重',
   'Classic Open Weights': '經典開源權重',
   'Mythos Apex Tier': 'Mythos 頂尖層級',
@@ -253,6 +254,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'google-nano-banana': 'Nano Banana 與 Omni 影音生成',
   'google-genie': 'Genie 互動世界模型',
   'google-lyria': 'Lyria 音樂生成系列',
+  'google-gemini-decision': 'Gemini 決策模型',
   'xai-grok-flagship': 'Grok 旗艦系列',
   'xai-grok-fast': 'Grok Fast / Mini 系列',
   'xai-grok-voice': 'Grok Voice 語音系列',
@@ -313,6 +315,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-nano-banana': '支援原生 Alpha 透明背景、圖層拆解、物件分割與可編輯分層 SVG，並可直接升頻至 8K。',
   'google-genie': '可即時操控的 720p 互動世界生成模型，以 24 fps 串流畫面並同步產生立體聲音訊。',
   'google-lyria': '可生成與編輯最長約 5 分鐘的 48 kHz 立體聲完整歌曲，支援器樂音訊參考、多輪段落與單一音軌編輯，並自動嵌入 SynthID 與 C2PA 來源資訊。',
+  'google-gemini-decision': '單次推論可針對最長 262,144 token 的文字、影像、影片、音訊與 PDF 評估最多 1,000 個是／否、單選或量表問題，以零輸出 token 回傳校準機率與信心分數。',
   'xai-grok-flagship': 'xAI 目前最新旗艦，顯著強化軟體工程與代理工具呼叫準確度。',
   'xai-grok-voice': '第三代高擬真多模態即時語音對話架構。',
   'meta-muse-frontier': 'Muse Ember 1.1 強化代理、程式設計與多模態工作，單次任務成本約減半，並支援更高效率的 100 萬 token 長上下文。',
@@ -369,6 +372,7 @@ const JA_TIER_LABELS: Record<string, string> = {
   'Image & Video Gen': '画像・動画生成',
   'Interactive World Model': '対話型ワールドモデル',
   'Music Generation': '音楽生成',
+  'Decision & Classification': '判定・分類',
   'Open Weights': 'オープンウェイト',
   'Classic Open Weights': '従来オープンウェイト',
   'Mythos Apex Tier': 'Mythos 最上位クラス',
@@ -396,6 +400,7 @@ const JA_LINE_NAMES: Record<string, string> = {
   'google-nano-banana': 'Nano Banana & Omni 画像・動画生成',
   'google-genie': 'Genie 対話型ワールドモデル',
   'google-lyria': 'Lyria 音楽生成シリーズ',
+  'google-gemini-decision': 'Gemini 判定モデル',
   'xai-grok-flagship': 'Grok フラッグシップ',
   'xai-grok-fast': 'Grok Fast / Mini シリーズ',
   'xai-grok-voice': 'Grok Voice 音声シリーズ',
@@ -476,6 +481,8 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '同期ステレオ音声付きで 720p・24fps の世界をリアルタイム操作・生成できる対話型ワールドモデル。',
   'google-lyria':
     '最大約5分の48 kHzステレオ楽曲を生成・編集し、インスト音源の参照、複数ターンでのセクション／ステム編集、SynthIDとC2PAの自動付与に対応。',
+  'google-gemini-decision':
+    '最大262,144トークンのテキスト・画像・動画・音声・PDFに対し、1回の推論で最大1,000件の二択・選択・ルーブリック評価を処理し、出力トークンなしで校正済み確率と信頼度を返す。',
   'xai-grok-flagship':
     'コーディング性能とエージェントのツール呼び出し精度を一段と高めた xAI 現行フラッグシップ。',
   'xai-grok-fast':
