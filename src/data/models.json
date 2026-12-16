@@ -27,7 +27,7 @@
       "country": "US",
       "website": "https://deepmind.google",
       "accent": "#4285f4",
-      "summary": "Gemini 4 Carbon, Neon, Hydrogen, Live, Transcribe & Decision models, plus Gemma open weights, Nano Banana / Omni, Genie interactive worlds, and Lyria music generation."
+      "summary": "Gemini 4 Carbon, Neon, Hydrogen, Live, Transcribe, Decision & Titanium cyber models, plus Gemma open weights, Nano Banana / Omni, Genie interactive worlds, and Lyria music generation."
     },
     {
       "id": "xai",
@@ -126,7 +126,7 @@
       "country": "CA",
       "website": "https://cohere.com",
       "accent": "#39594d",
-      "summary": "Enterprise multilingual RAG, tool-use, and retrieval models led by Command A+."
+      "summary": "Enterprise Command agentic models, Parse document intelligence, and open-weight Transcribe speech recognition."
     }
   ],
   "lines": [
@@ -877,18 +877,24 @@
     {
       "id": "google-gemini-live",
       "companyId": "google",
-      "name": "Gemini Live & Live Translate",
+      "name": "Gemini Live & Live Duplex",
       "tierLabel": "Voice & Live API",
       "category": "multimodal",
       "access": "proprietary",
       "lifecycle": "active",
-      "summary": "Google's real-time multimodal voice and speech-to-speech translation model family.",
+      "summary": "Google's real-time multimodal voice family spanning production speech-to-speech and continuous full-duplex audio-video interaction.",
       "releases": [
         {
           "version": "Gemini 4 Live & Gemini 4 Live Translate",
           "releasedAt": "2026-12-02",
           "highlights": "Unified low-latency dialogue and background reasoning with 70+ language speech translation and 2,000+ preset voices.",
           "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-audio/"
+        },
+        {
+          "version": "Gemini Live 1 & Gemini Live Duplex 1",
+          "releasedAt": "2026-12-16",
+          "highlights": "Live 1 reaches GA with reliable 70+ language multimodal conversations, configurable background reasoning, and 2,000+ voices; Duplex 1 adds continuous full-duplex audio-video with natural backchannels and barge-in.",
+          "sourceUrl": "https://aistudio.google.com/docs/changelog#12-16-2026"
         }
       ]
     },
@@ -1057,6 +1063,24 @@
           "releasedAt": "2026-12-15",
           "highlights": "Evaluates up to 1,000 yes/no, choice, or rubric questions over text, images, video, audio, and PDFs in one pass, returning calibrated probabilities with zero output tokens.",
           "sourceUrl": "https://aistudio.google.com/docs/changelog#12-15-2026"
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-titanium",
+      "companyId": "google",
+      "name": "Gemini Titanium",
+      "tierLabel": "Code & Security",
+      "category": "coding",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Google's frontier cybersecurity model for authorized vulnerability discovery, patching, reverse engineering, penetration testing, and security operations.",
+      "releases": [
+        {
+          "version": "Gemini Titanium",
+          "releasedAt": "2026-12-16",
+          "highlights": "Restricted Fairwind Beacon model for end-to-end vulnerability discovery, patching, reverse engineering, authorized penetration testing, and security-operations workflows.",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
         }
       ]
     },
@@ -2110,6 +2134,24 @@
           "releasedAt": "2026-12-07",
           "highlights": "Apache-2.0 2B and 450M ASR models add word-level timestamps, automatic language detection, and 30% fewer English errors across 14 languages.",
           "sourceUrl": "https://cohere.com/blog/transcribe-2"
+        }
+      ]
+    },
+    {
+      "id": "cohere-parse",
+      "companyId": "cohere",
+      "name": "Cohere Parse",
+      "tierLabel": "Document Intelligence",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Cohere's enterprise document parsing line for converting complex PDFs, scans, and photographed pages into clean Markdown for search, RAG, and agents.",
+      "releases": [
+        {
+          "version": "Cohere Parse 5.1",
+          "releasedAt": "2026-12-16",
+          "highlights": "Expands dedicated document parsing to 80 languages with nearly 4x Parse 5.0 throughput and stronger accuracy on tables, scans, and photographed pages.",
+          "sourceUrl": "https://cohere.com/blog/parse-5-1"
         }
       ]
     }

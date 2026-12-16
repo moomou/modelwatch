@@ -227,6 +227,7 @@ const ZH_TIER_LABELS: Record<string, string> = {
   'Interactive World Model': '互動世界模型',
   'Music Generation': '音樂生成',
   'Decision & Classification': '決策與分類',
+  'Document Intelligence': '文件智慧',
   'Open Weights': '開源權重',
   'Classic Open Weights': '經典開源權重',
   'Mythos Apex Tier': 'Mythos 頂尖層級',
@@ -248,13 +249,14 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'google-gemini-neon': 'Gemini Neon 前沿推理系列',
   'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力系列',
   'google-gemini-flash-lite': 'Gemini Flash-Lite 輕量系列',
-  'google-gemini-live': 'Gemini Live 與即時翻譯系列',
+  'google-gemini-live': 'Gemini Live 與全雙工即時互動系列',
   'google-gemini-transcribe': 'Gemini Transcribe 語音轉錄系列',
   'google-gemma': 'Gemma 開源系列',
   'google-nano-banana': 'Nano Banana 與 Omni 影音生成',
   'google-genie': 'Genie 互動世界模型',
   'google-lyria': 'Lyria 音樂生成系列',
   'google-gemini-decision': 'Gemini 決策模型',
+  'google-gemini-titanium': 'Gemini Titanium 資安防禦模型',
   'xai-grok-flagship': 'Grok 旗艦系列',
   'xai-grok-fast': 'Grok Fast / Mini 系列',
   'xai-grok-voice': 'Grok Voice 語音系列',
@@ -281,6 +283,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'nvidia-nemotron': 'NVIDIA Nemotron 開源系列',
   'cohere-command': 'Cohere Command 企業系列',
   'cohere-transcribe': 'Cohere Transcribe 語音轉錄系列',
+  'cohere-parse': 'Cohere Parse 文件解析系列',
 };
 
 const ZH_LIFECYCLE_NOTES: Record<string, string> = {
@@ -309,13 +312,16 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-gemini-neon': '定位介於 Carbon 與 Hydrogen 之間，具備 1M 統一上下文與四段推理深度，適合高頻複雜程式工程、知識工作與科學任務。',
   'google-gemini-flash': '具備 1M 統一上下文與長輸出、支援四段推理深度（含 xhigh），正式接替 Gemini 3.8 Flash 成為高速代理主力。',
   'google-gemini-flash-lite': '超高吞吐量、極低單價預設模型，承接原 2.5 Flash 流量。',
-  'google-gemini-live': '整合低延遲即時對話與背景深度推理，支援 70 多種語言的語音對語音翻譯及 2,000 多種預設語音。',
+  'google-gemini-live':
+    'Gemini Live 1 正式 GA，提供 70 多種語言、可調整的背景推理與 2,000 多種預設語音；Live Duplex 1 則加入可自然插話、回應附和並持續觀看 1 FPS 影像的全雙工影音互動。',
   'google-gemini-transcribe': '支援最長 8 小時錄音、93 種語言、逐字時間戳記與 8 人說話者分離；Live 版本提供 88 種語言的低延遲串流轉錄。',
   'google-gemma': '單張 GPU 即可部署的 12B 統一多模態開源架構。',
   'google-nano-banana': '支援原生 Alpha 透明背景、圖層拆解、物件分割與可編輯分層 SVG，並可直接升頻至 8K。',
   'google-genie': '可即時操控的 720p 互動世界生成模型，以 24 fps 串流畫面並同步產生立體聲音訊。',
   'google-lyria': '可生成與編輯最長約 5 分鐘的 48 kHz 立體聲完整歌曲，支援器樂音訊參考、多輪段落與單一音軌編輯，並自動嵌入 SynthID 與 C2PA 來源資訊。',
   'google-gemini-decision': '單次推論可針對最長 262,144 token 的文字、影像、影片、音訊與 PDF 評估最多 1,000 個是／否、單選或量表問題，以零輸出 token 回傳校準機率與信心分數。',
+  'google-gemini-titanium':
+    '僅向通過審核的 Fairwind Beacon 夥伴提供，專攻漏洞發現與修補、逆向工程、授權滲透測試及資安營運的端到端前沿模型。',
   'xai-grok-flagship': 'xAI 目前最新旗艦，顯著強化軟體工程與代理工具呼叫準確度。',
   'xai-grok-voice': '第三代高擬真多模態即時語音對話架構。',
   'meta-muse-frontier': 'Muse Ember 1.1 強化代理、程式設計與多模態工作，單次任務成本約減半，並支援更高效率的 100 萬 token 長上下文。',
@@ -340,6 +346,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'nvidia-nemotron': '120B-A12B 視覺語言 Super 模型與 74B-A9B Bolt 高速模型。',
   'cohere-command': '採用 Apache 2.0 授權的 218B 稀疏 MoE，支援 48 種語言與視覺輸入。',
   'cohere-transcribe': '採 Apache 2.0 授權的 2B 與 450M 開源權重語音辨識模型，支援 14 種語言、逐字時間戳記與自動語言偵測，英文錯誤率降低 30%。',
+  'cohere-parse':
+    '可將合約、申報資料、掃描檔與手機拍攝文件轉為乾淨 Markdown，支援 80 種語言，吞吐量接近 Parse 5.0 的四倍，並提升表格與劣化文件的解析準確度。',
 };
 
 const JA_TIER_LABELS: Record<string, string> = {
@@ -373,6 +381,7 @@ const JA_TIER_LABELS: Record<string, string> = {
   'Interactive World Model': '対話型ワールドモデル',
   'Music Generation': '音楽生成',
   'Decision & Classification': '判定・分類',
+  'Document Intelligence': '文書解析',
   'Open Weights': 'オープンウェイト',
   'Classic Open Weights': '従来オープンウェイト',
   'Mythos Apex Tier': 'Mythos 最上位クラス',
@@ -394,13 +403,14 @@ const JA_LINE_NAMES: Record<string, string> = {
   'google-gemini-neon': 'Gemini Neon 先端推論シリーズ',
   'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力',
   'google-gemini-flash-lite': 'Gemini Flash-Lite 軽量シリーズ',
-  'google-gemini-live': 'Gemini Live・同時通訳シリーズ',
+  'google-gemini-live': 'Gemini Live・全二重リアルタイム対話',
   'google-gemini-transcribe': 'Gemini Transcribe 音声認識',
   'google-gemma': 'Gemma オープンシリーズ',
   'google-nano-banana': 'Nano Banana & Omni 画像・動画生成',
   'google-genie': 'Genie 対話型ワールドモデル',
   'google-lyria': 'Lyria 音楽生成シリーズ',
   'google-gemini-decision': 'Gemini 判定モデル',
+  'google-gemini-titanium': 'Gemini Titanium サイバー防御モデル',
   'xai-grok-flagship': 'Grok フラッグシップ',
   'xai-grok-fast': 'Grok Fast / Mini シリーズ',
   'xai-grok-voice': 'Grok Voice 音声シリーズ',
@@ -427,6 +437,7 @@ const JA_LINE_NAMES: Record<string, string> = {
   'nvidia-nemotron': 'NVIDIA Nemotron オープンシリーズ',
   'cohere-command': 'Cohere Command 企業向けシリーズ',
   'cohere-transcribe': 'Cohere Transcribe 音声認識',
+  'cohere-parse': 'Cohere Parse 文書解析シリーズ',
 };
 
 const JA_LIFECYCLE_NOTES: Record<string, string> = {
@@ -470,7 +481,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-gemini-flash-lite':
     '従来の 2.5 Flash トラフィックを引き継ぐ、高スループット・超低コストの標準軽量モデル。',
   'google-gemini-live':
-    '低遅延対話とバックグラウンド推論を統合し、70以上の言語でのリアルタイム音声翻訳と2,000種超の音声に対応。',
+    'Gemini Live 1 が GA となり、70以上の言語、調整可能なバックグラウンド推論、2,000種超の音声に対応。Live Duplex 1 は自然な相づち・割り込みと 1 FPS 映像を伴う連続全二重の音声・映像対話を追加。',
   'google-gemini-transcribe':
     '最大8時間・93言語の音声を文字起こしし、単語単位のタイムスタンプと8話者の分離に対応。Live版は88言語を低遅延でストリーミング認識。',
   'google-gemma':
@@ -483,6 +494,8 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '最大約5分の48 kHzステレオ楽曲を生成・編集し、インスト音源の参照、複数ターンでのセクション／ステム編集、SynthIDとC2PAの自動付与に対応。',
   'google-gemini-decision':
     '最大262,144トークンのテキスト・画像・動画・音声・PDFに対し、1回の推論で最大1,000件の二択・選択・ルーブリック評価を処理し、出力トークンなしで校正済み確率と信頼度を返す。',
+  'google-gemini-titanium':
+    '審査済みの Fairwind Beacon パートナー向けに提供され、脆弱性の発見・修正、リバースエンジニアリング、認可済み侵入テスト、セキュリティ運用を一貫して支援する最先端モデル。',
   'xai-grok-flagship':
     'コーディング性能とエージェントのツール呼び出し精度を一段と高めた xAI 現行フラッグシップ。',
   'xai-grok-fast':
@@ -535,6 +548,8 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     'Apache 2.0 ライセンスで公開された48言語・視覚入力対応の218B 疎 MoE モデル。',
   'cohere-transcribe':
     'Apache 2.0 公開の 2B / 450M 音声認識モデル。14言語で単語単位タイムスタンプと自動言語判定を備え、英語誤認識率を30%削減。',
+  'cohere-parse':
+    '契約書・申告書・スキャン・スマートフォン撮影文書をクリーンな Markdown へ変換し、80言語対応、Parse 5.0 比で約4倍のスループット、表・劣化文書の解析精度向上を実現。',
 };
 
 export function localizeTierLabel(tierLabel: string, locale: Locale): string {
