@@ -203,6 +203,25 @@ describe('Catalog data quality & filter behavior', () => {
         'https://artificialanalysis.ai/speech-to-text'
       );
     }
+
+    for (const [lineId, artificialAnalysisUrl, arenaUrl] of [
+      [
+        'meta-muse-image',
+        'https://artificialanalysis.ai/image/models',
+        'https://arena.ai/leaderboard/text-to-image',
+      ],
+      [
+        'meta-muse-video',
+        'https://artificialanalysis.ai/video/models',
+        'https://arena.ai/leaderboard/text-to-video',
+      ],
+    ]) {
+      const line = currentLines.find((candidate) => candidate.id === lineId)!;
+      expect(resolveModelLinks(line, line.currentRelease)).toMatchObject({
+        artificialAnalysisUrl,
+        arenaUrl,
+      });
+    }
   });
 
   it('provides complete Chinese (zh) and Japanese (ja) localization and supports CJK search queries', () => {

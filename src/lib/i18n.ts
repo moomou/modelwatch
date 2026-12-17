@@ -261,6 +261,8 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'xai-grok-fast': 'Grok Fast / Mini 系列',
   'xai-grok-voice': 'Grok Voice 語音系列',
   'meta-muse-frontier': 'Muse 旗艦系列 (Spark / Wonder / Ember)',
+  'meta-muse-image': 'Muse Image 影像生成系列',
+  'meta-muse-video': 'Muse Video 影片生成系列',
   'meta-muse-open': 'Muse Open 開源系列',
   'meta-llama': 'Llama 經典開源系列',
   'deepseek-v-pro': 'DeepSeek V 系列旗艦',
@@ -325,6 +327,10 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'xai-grok-flagship': 'xAI 目前最新旗艦，顯著強化軟體工程與代理工具呼叫準確度。',
   'xai-grok-voice': '第三代高擬真多模態即時語音對話架構。',
   'meta-muse-frontier': 'Muse Ember 1.1 強化代理、程式設計與多模態工作，單次任務成本約減半，並支援更高效率的 100 萬 token 長上下文。',
+  'meta-muse-image':
+    'Meta 最強影像生成模型，可依文字與最多 10 張參考圖生成、編輯或組合最多 10 張高解析影像，強化清晰文字、人物與產品一致性。',
+  'meta-muse-video':
+    '可依文字及影像、影片或音訊參考生成 4 至 30 秒、720p、24 fps 且含同步音訊的影片，支援續接鏡頭、編輯與角色一致性。',
   'meta-muse-open': '於 Hugging Face 開源的 816B（42B 激活）稀疏 MoE 旗艦模型。',
   'deepseek-v-pro': '完整開放權重的 DeepSeek V4 Pro 正式版旗艦檢查點。',
   'deepseek-v-flash':
@@ -415,6 +421,8 @@ const JA_LINE_NAMES: Record<string, string> = {
   'xai-grok-fast': 'Grok Fast / Mini シリーズ',
   'xai-grok-voice': 'Grok Voice 音声シリーズ',
   'meta-muse-frontier': 'Muse フラッグシップ (Spark / Wonder / Ember)',
+  'meta-muse-image': 'Muse Image 画像生成シリーズ',
+  'meta-muse-video': 'Muse Video 動画生成シリーズ',
   'meta-muse-open': 'Muse Open オープンシリーズ',
   'meta-llama': 'Llama オープンシリーズ',
   'deepseek-v-pro': 'DeepSeek Vシリーズ フラッグシップ',
@@ -504,6 +512,10 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '表現力豊かな第3世代マルチモーダル・リアルタイム音声対話アーキテクチャ。',
   'meta-muse-frontier':
     'エージェント、コーディング、マルチモーダル性能を向上しつつタスク当たりコストを約半減し、100万トークン長文処理も効率化。',
+  'meta-muse-image':
+    'Meta 最上位の画像生成モデル。テキストと最大10枚の参照画像から高解像度画像を最大10枚生成・編集・合成し、文字描画と人物・商品の一貫性を強化。',
+  'meta-muse-video':
+    'テキストと画像・動画・音声の参照から、同期音声付きの4〜30秒・720p・24fps動画を生成し、ショット継続、編集、キャラクター一貫性に対応。',
   'meta-muse-open':
     '総パラメータ816B（活性42B）の疎な MoE 構造を採用し、Hugging Face で公開されたオープン最上位モデル。',
   'meta-llama':

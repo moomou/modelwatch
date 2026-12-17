@@ -189,8 +189,10 @@ export function resolveModelLinks(
       artificialAnalysisUrl = `https://artificialanalysis.ai/models/${slug}`;
     } else if (line.aaUrl) {
       artificialAnalysisUrl = line.aaUrl;
-    } else if (line.id === 'google-nano-banana') {
+    } else if (line.id === 'google-nano-banana' || line.id === 'meta-muse-image') {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/image/models';
+    } else if (line.id === 'meta-muse-video') {
+      artificialAnalysisUrl = 'https://artificialanalysis.ai/video/models';
     } else if (
       line.id === 'openai-realtime' ||
       line.id === 'google-gemini-live' ||
@@ -218,6 +220,10 @@ export function resolveModelLinks(
       arenaUrl = versionKey.includes('omni')
         ? 'https://arena.ai/leaderboard/text-to-video'
         : 'https://arena.ai/leaderboard/image-edit';
+    } else if (line.id === 'meta-muse-image') {
+      arenaUrl = 'https://arena.ai/leaderboard/text-to-image';
+    } else if (line.id === 'meta-muse-video') {
+      arenaUrl = 'https://arena.ai/leaderboard/text-to-video';
     } else if (line.category === 'coding') {
       arenaUrl = 'https://arena.ai/leaderboard/code';
     } else if (line.category === 'multimodal') {
