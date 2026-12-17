@@ -263,6 +263,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'meta-muse-frontier': 'Muse 旗艦系列 (Spark / Wonder / Ember)',
   'meta-muse-image': 'Muse Image 影像生成系列',
   'meta-muse-video': 'Muse Video 影片生成系列',
+  'meta-muse-voice': 'Muse Realtime Voice 即時語音系列',
   'meta-muse-open': 'Muse Open 開源系列',
   'meta-llama': 'Llama 經典開源系列',
   'deepseek-v-pro': 'DeepSeek V 系列旗艦',
@@ -271,8 +272,8 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'qwen-max': 'Qwen Max 旗艦系列',
   'qwen-open': 'Qwen 開源權重系列',
   'qwen-plus-flash': 'Qwen Plus 與 Flash 系列',
-  'mistral-large': 'Mistral Large 旗艦系列',
-  'mistral-workhorse': 'Mistral Medium 與 Small 系列',
+  'mistral-large': 'Mistral 旗艦系列 (Large / Flash)',
+  'mistral-workhorse': 'Mistral Nano / Medium / Small 系列',
   'mistral-voxtral': 'Voxtral 語音系列',
   'mistral-embed': 'Mistral 多模態嵌入系列',
   'moonshot-kimi': 'Kimi K 系列',
@@ -331,6 +332,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
     'Meta 最強影像生成模型，可依文字與最多 10 張參考圖生成、編輯或組合最多 10 張高解析影像，強化清晰文字、人物與產品一致性。',
   'meta-muse-video':
     '可依文字及影像、影片或音訊參考生成 4 至 30 秒、720p、24 fps 且含同步音訊的影片，支援續接鏡頭、編輯與角色一致性。',
+  'meta-muse-voice':
+    '即時語音對語音模型，支援非同步代理委派、200 多種預設語音與 70 多種訓練語言，並可調整回應時機、人格及說話風格。',
   'meta-muse-open': '於 Hugging Face 開源的 816B（42B 激活）稀疏 MoE 旗艦模型。',
   'deepseek-v-pro': '完整開放權重的 DeepSeek V4 Pro 正式版旗艦檢查點。',
   'deepseek-v-flash':
@@ -338,8 +341,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'qwen-max': '通義千問 Qwen4 世代多模態旗艦正式全面開放（GA），整合圖文與影片理解、深度推理與複雜代理任務執行。',
   'qwen-open': '採用 35B 總參數、每 token 約激活 3B 的 Apache 2.0 多模態稀疏 MoE，原生支援 100 萬 token 上下文與長時程代理任務。',
   'qwen-plus-flash': '支援文字、視覺、音訊與影片即時理解的全模態 Flash 模型。',
-  'mistral-large': '高達 1 兆參數（52B 激活）的稀疏 MoE 旗艦，並開放模型權重。',
-  'mistral-workhorse': '128B 企業主力模型，與 Vibe 遠端程式代理同步推出。',
+  'mistral-large': '422B 總參數、24B 激活的多模態開源權重 MoE 預覽，兼顧前沿智慧、速度與代理及程式開發成本。',
+  'mistral-workhorse': '95B 總參數、7B 激活的多模態開源權重 MoE 預覽，可在單張 Hopper GPU 上執行高效率推理、程式開發與資安防禦。',
   'mistral-voxtral': '整合轉錄、即時語音與自然語音合成的第三代音訊套件。',
   'mistral-embed': '1.24B 開源權重模型，將影像、影片與多語文字統一映射至 1,024 維共享嵌入空間。',
   'moonshot-kimi': '名列開源榜首的 K3.1 Pro 代理與程式開發旗艦權重模型。',
@@ -423,6 +426,7 @@ const JA_LINE_NAMES: Record<string, string> = {
   'meta-muse-frontier': 'Muse フラッグシップ (Spark / Wonder / Ember)',
   'meta-muse-image': 'Muse Image 画像生成シリーズ',
   'meta-muse-video': 'Muse Video 動画生成シリーズ',
+  'meta-muse-voice': 'Muse Realtime Voice リアルタイム音声',
   'meta-muse-open': 'Muse Open オープンシリーズ',
   'meta-llama': 'Llama オープンシリーズ',
   'deepseek-v-pro': 'DeepSeek Vシリーズ フラッグシップ',
@@ -431,8 +435,8 @@ const JA_LINE_NAMES: Record<string, string> = {
   'qwen-max': 'Qwen Max フラッグシップ',
   'qwen-open': 'Qwen オープンウェイト',
   'qwen-plus-flash': 'Qwen Plus & Flash シリーズ',
-  'mistral-large': 'Mistral Large フラッグシップ',
-  'mistral-workhorse': 'Mistral Medium & Small シリーズ',
+  'mistral-large': 'Mistral フラッグシップ (Large / Flash)',
+  'mistral-workhorse': 'Mistral Nano / Medium / Small シリーズ',
   'mistral-voxtral': 'Voxtral 音声シリーズ',
   'mistral-embed': 'Mistral マルチモーダル埋め込み',
   'moonshot-kimi': 'Kimi Kシリーズ',
@@ -516,6 +520,8 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     'Meta 最上位の画像生成モデル。テキストと最大10枚の参照画像から高解像度画像を最大10枚生成・編集・合成し、文字描画と人物・商品の一貫性を強化。',
   'meta-muse-video':
     'テキストと画像・動画・音声の参照から、同期音声付きの4〜30秒・720p・24fps動画を生成し、ショット継続、編集、キャラクター一貫性に対応。',
+  'meta-muse-voice':
+    '非同期のエージェント委譲、200種類超のプリセット音声、70以上の学習言語に対応し、応答タイミングや人格・話し方を調整できるリアルタイム音声対音声モデル。',
   'meta-muse-open':
     '総パラメータ816B（活性42B）の疎な MoE 構造を採用し、Hugging Face で公開されたオープン最上位モデル。',
   'meta-llama':
@@ -533,9 +539,9 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'qwen-plus-flash':
     'テキスト・画像・音声・動画をリアルタイム理解するオムニモーダル Flash モデル。',
   'mistral-large':
-    '総1兆パラメータ（活性52B）の疎な MoE フラッグシップをオープンウェイトで公開。',
+    '総422B・活性24Bのマルチモーダル・オープンウェイト MoE プレビュー。先端性能、速度、エージェント／コーディングのコスト効率を両立。',
   'mistral-workhorse':
-    'リモート開発エージェント「Vibe」と同時に投入された128Bの企業向け主力モデル。',
+    '総95B・活性7Bのマルチモーダル・オープンウェイト MoE プレビュー。単一 Hopper GPU で効率的な推論、コーディング、サイバー防御を実行。',
   'mistral-voxtral':
     '文字起こし・リアルタイム音声対話・自然な音声合成を統合した第3世代オーディオモデル群。',
   'mistral-embed':

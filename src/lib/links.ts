@@ -196,7 +196,8 @@ export function resolveModelLinks(
     } else if (
       line.id === 'openai-realtime' ||
       line.id === 'google-gemini-live' ||
-      line.id === 'xai-grok-voice'
+      line.id === 'xai-grok-voice' ||
+      line.id === 'meta-muse-voice'
     ) {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-speech';
     } else if (line.id === 'mistral-voxtral') {

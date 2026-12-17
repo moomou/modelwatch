@@ -45,7 +45,7 @@
       "country": "US",
       "website": "https://ai.meta.com",
       "accent": "#0668e1",
-      "summary": "Meta Superintelligence Labs' Muse frontier, image/video generation & open-weight MoE models alongside the Llama lineage."
+      "summary": "Meta Superintelligence Labs' Muse frontier, image/video generation, realtime voice, and open-weight MoE models alongside the Llama lineage."
     },
     {
       "id": "deepseek",
@@ -72,7 +72,7 @@
       "country": "FR",
       "website": "https://mistral.ai",
       "accent": "#f97316",
-      "summary": "European frontier lab shipping Mistral Large 4 (1T MoE), Medium/Small workhorses, and Voxtral audio."
+      "summary": "European frontier lab shipping open-weight Mistral 5 Flash/Nano models, the Mistral Large lineage, and Voxtral audio."
     },
     {
       "id": "moonshot",
@@ -1326,6 +1326,24 @@
       ]
     },
     {
+      "id": "meta-muse-voice",
+      "companyId": "meta",
+      "name": "Muse Realtime Voice",
+      "tierLabel": "Speech & Audio",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Meta's realtime speech-to-speech model line for expressive agent conversations with configurable delegation, response timing, and voice.",
+      "releases": [
+        {
+          "version": "Muse Realtime Voice",
+          "releasedAt": "2026-12-17",
+          "highlights": "Realtime speech-to-speech model with asynchronous agent delegation, 200+ preset voices, 70+ trained languages, and configurable timing and persona.",
+          "sourceUrl": "https://research.meta.ai/blog/muse-realtime-voice"
+        }
+      ]
+    },
+    {
       "id": "meta-muse-open",
       "companyId": "meta",
       "name": "Muse Open",
@@ -1654,12 +1672,12 @@
     {
       "id": "mistral-large",
       "companyId": "mistral",
-      "name": "Mistral Large",
+      "name": "Mistral Flagship (Large / Flash)",
       "tierLabel": "Open Frontier MoE",
       "category": "frontier",
       "access": "open-weights",
       "lifecycle": "active",
-      "summary": "Mistral AI's top-tier flagship model line culminating in the 1T-parameter Mistral Large 4 MoE.",
+      "summary": "Mistral AI's top-tier open-weight flagship line, transitioning from Large 4 to the Mistral 5 Flash preview.",
       "releases": [
         {
           "version": "Mixtral 8x22B",
@@ -1684,18 +1702,24 @@
           "releasedAt": "2026-10-06",
           "highlights": "1-trillion-parameter sparse MoE (52B active) with open weights.",
           "sourceUrl": "https://mistral.ai/news/mistral-large-4/"
+        },
+        {
+          "version": "Mistral 5 Flash",
+          "releasedAt": "2026-12-17",
+          "highlights": "Preview open-weight 422B-parameter MoE (24B active) balancing frontier intelligence, speed, and cost for multimodal agentic and coding workloads.",
+          "sourceUrl": "https://mistral.ai/news/mistral-5/"
         }
       ]
     },
     {
       "id": "mistral-workhorse",
       "companyId": "mistral",
-      "name": "Mistral Medium & Small",
+      "name": "Mistral Nano / Medium / Small",
       "tierLabel": "Enterprise Workhorse",
       "category": "workhorse",
       "access": "open-weights",
       "lifecycle": "active",
-      "summary": "Efficient enterprise and single-node models spanning Mistral Medium, Small, and Ministral.",
+      "summary": "Efficient open models spanning Mistral Nano, Medium, Small, and Ministral for single-GPU and enterprise deployments.",
       "releases": [
         {
           "version": "Mistral Small 3.1",
@@ -1726,6 +1750,12 @@
           "releasedAt": "2026-04-29",
           "highlights": "128B model launched alongside Vibe remote coding agents.",
           "sourceUrl": "https://mistral.ai/news/vibe-remote-agents-mistral-medium-3-5"
+        },
+        {
+          "version": "Mistral 5 Nano",
+          "releasedAt": "2026-12-17",
+          "highlights": "Preview open-weight 95B-parameter MoE (7B active) delivering efficient multimodal reasoning, coding, and cyber defense on a single Hopper GPU.",
+          "sourceUrl": "https://mistral.ai/news/mistral-5/"
         }
       ]
     },
