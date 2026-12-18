@@ -27,7 +27,7 @@
       "country": "US",
       "website": "https://deepmind.google",
       "accent": "#4285f4",
-      "summary": "Gemini 4 Carbon, Neon, Hydrogen, Live, Transcribe, Decision & Titanium cyber models, plus Gemma open weights, Nano Banana / Omni, Genie interactive worlds, and Lyria music generation."
+      "summary": "Gemini Carbon, Neon, Helium, Live, Transcribe, Decision & Titanium cyber models, plus Gemma open weights, Nano Banana / Omni, Genie interactive worlds, and Lyria music generation."
     },
     {
       "id": "xai",
@@ -469,6 +469,12 @@
           "releasedAt": "2026-11-19",
           "highlights": "Improved multilingual pronunciation, accent consistency, transcription accuracy, and backend delegation for full-duplex voice.",
           "sourceUrl": "https://developers.openai.com/api/docs/changelog"
+        },
+        {
+          "version": "GPT-Live-1.2",
+          "releasedAt": "2026-12-18",
+          "highlights": "Native full-duplex live video, stronger voice reasoning, ten new multilingual API voices, and adjustable speech eagerness.",
+          "sourceUrl": "https://developers.openai.com/api/docs/changelog"
         }
       ]
     },
@@ -775,12 +781,12 @@
     {
       "id": "google-gemini-flash",
       "companyId": "google",
-      "name": "Gemini Flash / Hydrogen",
+      "name": "Gemini Flash / Hydrogen / Helium",
       "tierLabel": "High-Speed Workhorse",
       "category": "workhorse",
       "access": "proprietary",
       "lifecycle": "active",
-      "summary": "High-efficiency multimodal coding and agentic workhorse evolving from Gemini Flash into Gemini 4 Hydrogen.",
+      "summary": "High-efficiency multimodal coding and agentic workhorse evolving from Gemini Flash through Gemini 4 Hydrogen to Gemini Helium.",
       "releases": [
         {
           "version": "Gemini 1.5 Flash",
@@ -835,6 +841,12 @@
           "releasedAt": "2026-11-12",
           "highlights": "1M unified context & long decode, four thinking levels up to xhigh, succeeding Gemini 3.8 Flash.",
           "sourceUrl": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+        },
+        {
+          "version": "Gemini Helium",
+          "releasedAt": "2026-12-18",
+          "highlights": "GA successor to Gemini 4 Hydrogen with 1M context, five thinking levels, efficient agentic coding, computer use, and automatic video processing.",
+          "sourceUrl": "https://aistudio.google.com/docs/changelog#12-18-2026"
         }
       ]
     },

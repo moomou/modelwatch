@@ -247,7 +247,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'anthropic-haiku': 'Claude Haiku 輕快系列',
   'google-gemini-pro': 'Gemini 旗艦系列 (Pro / Argon / Carbon)',
   'google-gemini-neon': 'Gemini Neon 前沿推理系列',
-  'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力系列',
+  'google-gemini-flash': 'Gemini Flash / Hydrogen / Helium 高速主力系列',
   'google-gemini-flash-lite': 'Gemini Flash-Lite 輕量系列',
   'google-gemini-live': 'Gemini Live 與全雙工即時互動系列',
   'google-gemini-transcribe': 'Gemini Transcribe 語音轉錄系列',
@@ -305,7 +305,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'openai-terra': '升級視覺推理、精準電腦操作（Computer Use）與自然寫作能力。',
   'openai-luna': '導入 GPT-6 世代訓練技術的高速、低成本輕量首選。',
   'openai-codex-cyber': 'GPT-6 世代防禦型資安審計與程式碼漏洞修補專精模型。',
-  'openai-realtime': '提升多語音對話的發音、口音一致性與轉錄準確度，並強化後端任務委派。',
+  'openai-realtime': '加入原生全雙工即時視訊、更強的語音推理、10 種全新多語 API 語音，以及可調整回應時機的 speech_eagerness。',
   'openai-oss': 'OpenAI 自 GPT-2 以來首度發佈的 Apache 2.0 開源權重推理模型。',
   'anthropic-fable': '輸出速度提升高達 30%，同時降低每百萬 token 計費成本。',
   'anthropic-opus': '在多數任務追平 Fable 5.1 水準，典型工作負載成本降低約 40%。',
@@ -313,7 +313,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'anthropic-haiku': '5.5 世代極速輕量模型，專為平行子代理與即時互動打造。',
   'google-gemini-pro': 'DeepMind 最強推理旗艦正式全面開放（GA），專攻長程代理與科學研究。',
   'google-gemini-neon': '定位介於 Carbon 與 Hydrogen 之間，具備 1M 統一上下文與四段推理深度，適合高頻複雜程式工程、知識工作與科學任務。',
-  'google-gemini-flash': '具備 1M 統一上下文與長輸出、支援四段推理深度（含 xhigh），正式接替 Gemini 3.8 Flash 成為高速代理主力。',
+  'google-gemini-flash': 'Gemini 4 Hydrogen 的 GA 後繼型號，具備 100 萬 token 上下文、五段推理深度與自動影片處理，並強化高吞吐代理、電腦操作與程式開發。',
   'google-gemini-flash-lite': '超高吞吐量、極低單價預設模型，承接原 2.5 Flash 流量。',
   'google-gemini-live':
     'Gemini Live 1 正式 GA，提供 70 多種語言、可調整的背景推理與 2,000 多種預設語音；Live Duplex 1 則加入可自然插話、回應附和並持續觀看 1 FPS 影像的全雙工影音互動。',
@@ -410,7 +410,7 @@ const JA_LINE_NAMES: Record<string, string> = {
   'anthropic-haiku': 'Claude Haiku 高速シリーズ',
   'google-gemini-pro': 'Gemini フラッグシップ (Pro / Argon / Carbon)',
   'google-gemini-neon': 'Gemini Neon 先端推論シリーズ',
-  'google-gemini-flash': 'Gemini Flash / Hydrogen 高速主力',
+  'google-gemini-flash': 'Gemini Flash / Hydrogen / Helium 高速主力',
   'google-gemini-flash-lite': 'Gemini Flash-Lite 軽量シリーズ',
   'google-gemini-live': 'Gemini Live・全二重リアルタイム対話',
   'google-gemini-transcribe': 'Gemini Transcribe 音声認識',
@@ -473,7 +473,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'openai-codex-cyber':
     'GPT-6 世代の防御的サイバーセキュリティ監査およびバイナリ・ソースコード脆弱性解析に特化。',
   'openai-realtime':
-    '多言語発音・アクセントの一貫性と文字起こし精度を向上し、全二重音声対話でのバックエンド委譲を強化。',
+    'ネイティブな全二重ライブ映像、強化された音声推論、API向けの新しい多言語音声10種、応答タイミングを調整する speech_eagerness を追加。',
   'openai-oss':
     'GPT-2 以来初となる OpenAI 公式の Apache 2.0 オープンウェイト推論言語モデル。',
   'anthropic-fable':
@@ -489,7 +489,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-gemini-neon':
     'フロンティア級の推論力と高速な処理完了を両立し、高頻度の複雑な開発・知識労働・科学タスクに最適化。',
   'google-gemini-flash':
-    '100万トークン統合コンテキストと長文出力、最大 xhigh の4段階思考レベルを備え、Gemini 3.8 Flash を継ぐ高速主力。',
+    'Gemini 4 Hydrogen の GA 後継で、100万トークンのコンテキスト、5段階の思考レベル、自動動画処理を備え、高スループットなエージェント、コンピュータ操作、コーディングを強化。',
   'google-gemini-flash-lite':
     '従来の 2.5 Flash トラフィックを引き継ぐ、高スループット・超低コストの標準軽量モデル。',
   'google-gemini-live':
