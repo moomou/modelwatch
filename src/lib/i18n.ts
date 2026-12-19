@@ -334,7 +334,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '可依文字及影像、影片或音訊參考生成 4 至 30 秒、720p、24 fps 且含同步音訊的影片，支援續接鏡頭、編輯與角色一致性。',
   'meta-muse-voice':
     '即時語音對語音模型，支援非同步代理委派、200 多種預設語音與 70 多種訓練語言，並可調整回應時機、人格及說話風格。',
-  'meta-muse-open': '於 Hugging Face 開源的 816B（42B 激活）稀疏 MoE 旗艦模型。',
+  'meta-muse-open':
+    '30B 密集多模態開源權重模型，可在單張消費級 GPU 或 Mac／PC 本機執行代理與程式開發，並支援 100 萬 token 上下文。',
   'deepseek-v-pro': '完整開放權重的 DeepSeek V4 Pro 正式版旗艦檢查點。',
   'deepseek-v-flash':
     'DeepSeek-V4.1-Flash-1214 透過平行工具呼叫縮短長時程代理任務的端到端時間，並提升程式設計、電腦操作與研究數學能力。',
@@ -352,7 +353,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'microsoft-mai': 'Ignite 2026 發佈 MAI Code 2、Code 2 Flash 與 MAI Cyber 2 Flash（輸出成本大降 86%），全面進駐 Copilot 與 MDASH。',
   'microsoft-transcribe': '公開預覽涵蓋 65 種語言，支援最多 10,000 個偏好關鍵字與說話者分離，一小時音訊可於 6 秒內完成轉錄。',
   'microsoft-phi': '採 MIT 授權的 2.3B Windows 裝置端小型語言模型，支援 32K 上下文、多語生成與工具呼叫。',
-  'nvidia-nemotron': '120B-A12B 視覺語言 Super 模型與 74B-A9B Bolt 高速模型。',
+  'nvidia-nemotron':
+    '30B 總參數、每 token 激活 3B 的開源 MoE，專攻軟體工程、終端操作、資安、前端與 3D 建立等代理式程式開發任務。',
   'cohere-command': '採用 Apache 2.0 授權的 218B 稀疏 MoE，支援 48 種語言與視覺輸入。',
   'cohere-transcribe': '採 Apache 2.0 授權的 2B 與 450M 開源權重語音辨識模型，支援 14 種語言、逐字時間戳記與自動語言偵測，英文錯誤率降低 30%。',
   'cohere-parse':
@@ -523,7 +525,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'meta-muse-voice':
     '非同期のエージェント委譲、200種類超のプリセット音声、70以上の学習言語に対応し、応答タイミングや人格・話し方を調整できるリアルタイム音声対音声モデル。',
   'meta-muse-open':
-    '総パラメータ816B（活性42B）の疎な MoE 構造を採用し、Hugging Face で公開されたオープン最上位モデル。',
+    '30Bの高密度マルチモーダル・オープンウェイトモデル。単一のコンシューマーGPUやMac／PCでローカル動作し、エージェント型コーディングと100万トークン文脈に対応。',
   'meta-llama':
     'Scout で最大1,000万トークンのコンテキストに対応するネイティブマルチモーダル MoE モデル。',
   'deepseek-v-pro':
@@ -561,7 +563,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'microsoft-phi':
     'MIT ライセンスの Windows オンデバイス向け 2.3B 軽量モデル。32K 文脈、多言語生成、ツール呼び出しに対応。',
   'nvidia-nemotron':
-    '120B-A12B の視覚言語モデル Super と、高速応答に特化した 74B-A9B の Bolt を展開。',
+    '総30B・活性3BのオープンMoE。ソフトウェア開発、ターミナル操作、サイバーセキュリティ、フロントエンド、3D制作のエージェント型コーディングに特化。',
   'cohere-command':
     'Apache 2.0 ライセンスで公開された48言語・視覚入力対応の218B 疎 MoE モデル。',
   'cohere-transcribe':

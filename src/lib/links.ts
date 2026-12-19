@@ -108,6 +108,7 @@ const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   'muse ember': 'muse-ember',
   'muse wonder': 'muse-wonder',
   'muse spark open (816b-a42b)': 'muse-spark-open',
+  'muse glimmer 1.5 30b': 'muse-glimmer-1-5',
   'muse glimmer 30b': 'muse-glimmer',
   'llama 4 maverick & scout': 'llama-4-maverick',
   'llama 3.3 70b': 'llama-3-3-instruct-70b',
