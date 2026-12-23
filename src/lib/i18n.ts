@@ -235,6 +235,7 @@ const ZH_TIER_LABELS: Record<string, string> = {
 
 const ZH_LINE_NAMES: Record<string, string> = {
   'openai-flagship': 'GPT 旗艦系列 (Astra / Pro)',
+  'openai-voyager': 'GPT Voyager 前沿系列',
   'openai-sol': 'GPT Sol 推理系列',
   'openai-terra': 'GPT Terra 均衡系列',
   'openai-luna': 'GPT Luna / Mini 輕快系列',
@@ -277,6 +278,7 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'mistral-voxtral': 'Voxtral 語音系列',
   'mistral-embed': 'Mistral 多模態嵌入系列',
   'moonshot-kimi': 'Kimi K 系列',
+  'moonshot-kimi-flash': 'Kimi Flash 輕快系列',
   'zai-glm-flagship': 'GLM 旗艦系列',
   'zai-glm-flash': 'GLM Flash 與 Turbo 系列',
   'minimax-m': 'MiniMax M 系列',
@@ -301,15 +303,20 @@ const ZH_LIFECYCLE_NOTES: Record<string, string> = {
 const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'openai-flagship':
     '具備 105 萬 token 上下文，新增原生音訊理解、模型自主選段的影片檢視，以及最長 24 小時的持續推理，強化複雜程式開發、設計與研究工作。',
+  'openai-voyager':
+    '透過 Voyager 限定計畫提供的前沿模型，專攻晶片設計、GPU 核心最佳化、大型軟體工程、機器人與科學研究。',
   'openai-sol': '1.05M 上下文推理與程式開發主力（$2/$10 每百萬 token），專為日常軟體工程與多代理大規模協作打造。',
   'openai-terra': '升級視覺推理、精準電腦操作（Computer Use）與自然寫作能力。',
   'openai-luna': '導入 GPT-6 世代訓練技術的高速、低成本輕量首選。',
-  'openai-codex-cyber': 'GPT-6 世代防禦型資安審計與程式碼漏洞修補專精模型。',
+  'openai-codex-cyber':
+    'OpenAI 目前最強的資安研究模型，可發掘漏洞、分析並直接修補二進位檔，且會主動重新測試自身修補的穩健性。',
   'openai-realtime': '加入原生全雙工即時視訊、更強的語音推理、10 種全新多語 API 語音，以及可調整回應時機的 speech_eagerness。',
   'openai-oss': 'OpenAI 自 GPT-2 以來首度發佈的 Apache 2.0 開源權重推理模型。',
   'anthropic-fable': '輸出速度提升高達 30%，同時降低每百萬 token 計費成本。',
-  'anthropic-opus': '在多數任務追平 Fable 5.1 水準，典型工作負載成本降低約 40%。',
-  'anthropic-sonnet': '5.5 世代高性價比主力，強化程式開發、工具呼叫與電腦操作。',
+  'anthropic-opus':
+    '維持相同價格，顯著強化複雜程式開發、視覺與空間理解、模擬、視覺化及深度知識工作。',
+  'anthropic-sonnet':
+    '維持相同價格，提供更清晰的日常回應，並提升大量程式開發、報告、審查與錯誤修復工作的可靠度。',
   'anthropic-haiku': '5.5 世代極速輕量模型，專為平行子代理與即時互動打造。',
   'google-gemini-pro': 'DeepMind 最強推理旗艦正式全面開放（GA），專攻長程代理與科學研究。',
   'google-gemini-neon': '定位介於 Carbon 與 Hydrogen 之間，具備 1M 統一上下文與四段推理深度，適合高頻複雜程式工程、知識工作與科學任務。',
@@ -347,6 +354,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'mistral-voxtral': '整合轉錄、即時語音與自然語音合成的第三代音訊套件。',
   'mistral-embed': '1.24B 開源權重模型，將影像、影片與多語文字統一映射至 1,024 維共享嵌入空間。',
   'moonshot-kimi': '名列開源榜首的 K3.1 Pro 代理與程式開發旗艦權重模型。',
+  'moonshot-kimi-flash':
+    '具備 100 萬 token 上下文與原生影像、影片輸入，針對日常程式開發、研究、瀏覽器操作與高吞吐代理提供更快、更低成本的推理。',
   'zai-glm-flagship': '首款 Loop Transformer 旗艦，將 GLM-5 的 28 層重複運算兩輪，在不增加參數下強化 100 萬 token 長上下文程式開發與推理。',
   'zai-glm-flash': '搭配 GLM-5.3 推出的高吞吐量輕快版模型。',
   'minimax-m': '2.74 兆參數（每個 token 激活 66B）的原生多模態 MoE，具備 100 萬 token 上下文、MSA2 稀疏注意力與前沿程式開發及代理能力。',
@@ -400,6 +409,7 @@ const JA_TIER_LABELS: Record<string, string> = {
 
 const JA_LINE_NAMES: Record<string, string> = {
   'openai-flagship': 'GPT フラッグシップ (Astra / Pro)',
+  'openai-voyager': 'GPT Voyager フロンティア',
   'openai-sol': 'GPT Sol 推論シリーズ',
   'openai-terra': 'GPT Terra 主力シリーズ',
   'openai-luna': 'GPT Luna / Mini 軽量シリーズ',
@@ -442,6 +452,7 @@ const JA_LINE_NAMES: Record<string, string> = {
   'mistral-voxtral': 'Voxtral 音声シリーズ',
   'mistral-embed': 'Mistral マルチモーダル埋め込み',
   'moonshot-kimi': 'Kimi Kシリーズ',
+  'moonshot-kimi-flash': 'Kimi Flash 軽量シリーズ',
   'zai-glm-flagship': 'GLM フラッグシップ',
   'zai-glm-flash': 'GLM Flash & Turbo シリーズ',
   'minimax-m': 'MiniMax Mシリーズ',
@@ -466,6 +477,8 @@ const JA_LIFECYCLE_NOTES: Record<string, string> = {
 const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'openai-flagship':
     '105万トークンのコンテキストに加え、音声のネイティブ理解、モデル主導の動画区間解析、最大24時間の持続推論に対応し、複雑なコーディング・設計・調査を強化。',
+  'openai-voyager':
+    'Voyager 限定プログラムで提供され、半導体設計、GPUカーネル最適化、大規模ソフトウェア開発、ロボティクス、科学研究に特化した先端モデル。',
   'openai-sol':
     '105万トークン対応の推論・コーディング主力モデル（100万トークンあたり$2/$10）。日常のソフトウェア開発や大規模マルチエージェント連携に最適。',
   'openai-terra':
@@ -473,7 +486,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'openai-luna':
     'GPT-6 世代の学習技術を導入し、応答速度とコスト効率を大幅に高めた軽量モデル。',
   'openai-codex-cyber':
-    'GPT-6 世代の防御的サイバーセキュリティ監査およびバイナリ・ソースコード脆弱性解析に特化。',
+    'OpenAI 最強のサイバーセキュリティ研究モデル。脆弱性の発見、バイナリ解析、修正、修正内容の耐性再検証に対応。',
   'openai-realtime':
     'ネイティブな全二重ライブ映像、強化された音声推論、API向けの新しい多言語音声10種、応答タイミングを調整する speech_eagerness を追加。',
   'openai-oss':
@@ -481,9 +494,9 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'anthropic-fable':
     'トークン単価を引き下げつつ、出力生成速度を最大30%高速化した最上位モデル。',
   'anthropic-opus':
-    '大半のタスクで Fable 5.1 に匹敵する性能を維持しながら、標準的な実行コストを約40%削減。',
+    '価格を据え置きながら、複雑なコーディング、視覚・空間認識、シミュレーション、可視化、高度な知識作業を大幅に強化。',
   'anthropic-sonnet':
-    'コーディング、ツール呼び出し、コンピュータ操作を強化した5.5世代の主力モデル。',
+    '価格を据え置き、日常対話をより明瞭にし、大量のコーディング、レポート、レビュー、バグ修正の信頼性を向上。',
   'anthropic-haiku':
     'サブエージェント並列実行やリアルタイム処理向けに設計された5.5世代の高速モデル。',
   'google-gemini-pro':
@@ -550,6 +563,8 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '画像・動画・多言語テキストを共通の1,024次元埋め込み空間へ統合する1.24Bオープンウェイトモデル。',
   'moonshot-kimi':
     'オープンウェイト首位クラスの評価を獲得した K3.1 Pro エージェント・開発向けフラッグシップ。',
+  'moonshot-kimi-flash':
+    '100万トークン文脈と画像・動画入力を備え、日常のコーディング、調査、ブラウザ操作、高スループットなエージェント処理を高速・低コスト化。',
   'zai-glm-flagship':
     '28層を2反復再利用する初の Loop Transformer フラッグシップ。パラメータを増やさず100万トークン長文開発と推論を深化。',
   'zai-glm-flash':

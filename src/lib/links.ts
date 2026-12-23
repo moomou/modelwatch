@@ -46,6 +46,7 @@ const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   'claude fable 5.1 & mythos 5.1': 'claude-fable-5-1',
   'claude fable 5 & mythos 5': 'claude-fable-5',
   'claude opus 5.5': 'claude-opus-5-5',
+  'claude opus 5.6': 'claude-opus-5-6',
   'claude opus 5': 'claude-opus-5',
   'claude opus 4.8': 'claude-opus-4-8',
   'claude opus 4.7': 'claude-opus-4-7',
@@ -55,6 +56,7 @@ const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   'claude opus 4': 'claude-4-opus',
   'claude 3 opus': 'claude-3-opus',
   'claude sonnet 5.5': 'claude-sonnet-5-5',
+  'claude sonnet 5.6': 'claude-sonnet-5-6',
   'claude sonnet 5': 'claude-sonnet-5',
   'claude sonnet 4.6': 'claude-sonnet-4-6',
   'claude sonnet 4.5': 'claude-sonnet-4-5',
@@ -143,6 +145,7 @@ const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
 
   // Moonshot, Z.AI, MiniMax, Microsoft, NVIDIA, Cohere
   'kimi k3.1 pro': 'kimi-k3-1-pro',
+  'kimi k3.2 flash': 'kimi-k3-2-flash',
   'kimi k3': 'kimi-k3',
   'kimi k2.5': 'kimi-k2-5',
   'kimi k2': 'kimi-k2',

@@ -1,6 +1,6 @@
 {
   "$schema": "./models.schema.json",
-  "lastVerified": "2026-12-20",
+  "lastVerified": "2026-12-23",
   "companies": [
     {
       "id": "openai",
@@ -9,7 +9,7 @@
       "country": "US",
       "website": "https://openai.com",
       "accent": "#10a37f",
-      "summary": "Frontier GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna tiers, Codex/Cyber specialists, and Realtime voice models."
+      "summary": "Frontier GPT-6.3 Astra and Voyager GPT-Ada, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna tiers, Codex/Cyber specialists, and Realtime voice models."
     },
     {
       "id": "anthropic",
@@ -81,7 +81,7 @@
       "country": "CN",
       "website": "https://www.kimi.ai",
       "accent": "#0ea5e9",
-      "summary": "Creator of the Kimi K2 and K3 open-weight agentic reasoning and coding models."
+      "summary": "Creator of Kimi K-series open-weight frontier models and the high-throughput Kimi Flash tier."
     },
     {
       "id": "zai",
@@ -205,6 +205,24 @@
           "releasedAt": "2026-12-11",
           "highlights": "1.05M-context flagship adds native audio understanding, agent-selected video inspection, and up to 24-hour persistent reasoning for complex coding, design, and research.",
           "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      ]
+    },
+    {
+      "id": "openai-voyager",
+      "companyId": "openai",
+      "name": "GPT Voyager",
+      "tierLabel": "Apex Frontier",
+      "category": "frontier",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "OpenAI's restricted Voyager line for emerging frontier models co-developed with companies and research organizations.",
+      "releases": [
+        {
+          "version": "GPT-Ada",
+          "releasedAt": "2026-12-21",
+          "highlights": "Voyager early-access frontier model for chip design, kernel optimization, large-scale software, robotics, and scientific research.",
+          "sourceUrl": "https://openai.com/index/voyager/"
         }
       ]
     },
@@ -421,6 +439,12 @@
           "releasedAt": "2026-11-05",
           "highlights": "GPT-6 generation defensive cybersecurity and binary/source auditing model.",
           "sourceUrl": "https://openai.com/index/introducing-gpt-6-cyber/"
+        },
+        {
+          "version": "GPT-6.2 Cyber",
+          "releasedAt": "2026-12-21",
+          "highlights": "OpenAI's strongest Daybreak model for exploit discovery, binary analysis, patching, and red-teaming its own fixes.",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-cyber/"
         }
       ]
     },
@@ -595,6 +619,12 @@
           "releasedAt": "2026-09-22",
           "highlights": "Matches Fable 5.1 on most workloads while cutting typical run cost ~40%.",
           "sourceUrl": "https://www.anthropic.com/claude-opus-5-5"
+        },
+        {
+          "version": "Claude Opus 5.6",
+          "releasedAt": "2026-12-21",
+          "highlights": "Same-price upgrade with stronger coding, vision, spatial reasoning, simulations, visualizations, and complex knowledge work.",
+          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
         }
       ]
     },
@@ -661,6 +691,12 @@
           "releasedAt": "2026-09-28",
           "highlights": "Next-generation 5.5 coding, tool use, and computer-use workhorse.",
           "sourceUrl": "https://www.anthropic.com/claude-sonnet-5-5"
+        },
+        {
+          "version": "Claude Sonnet 5.6",
+          "releasedAt": "2026-12-21",
+          "highlights": "Same-price upgrade for clearer responses and more dependable high-volume coding, reports, reviews, and bug fixes.",
+          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
         }
       ]
     },
@@ -1870,6 +1906,24 @@
           "releasedAt": "2026-10-23",
           "highlights": "Top-ranked open-weight K3.1 Pro frontier checkpoint.",
           "sourceUrl": "https://www.kimi.ai/blog/kimi-k3-1-pro"
+        }
+      ]
+    },
+    {
+      "id": "moonshot-kimi-flash",
+      "companyId": "moonshot",
+      "name": "Kimi Flash",
+      "tierLabel": "Fast & Compact",
+      "category": "fast",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Moonshot AI's low-latency multimodal tier for everyday coding, research, browser use, and high-volume workloads.",
+      "releases": [
+        {
+          "version": "Kimi K3.2 Flash",
+          "releasedAt": "2026-12-22",
+          "highlights": "1M-context multimodal Flash model for fast, low-cost coding, reasoning, browser use, and high-volume everyday agents.",
+          "sourceUrl": "https://www.kimi.ai/blog/kimi-k3-2-flash"
         }
       ]
     },
