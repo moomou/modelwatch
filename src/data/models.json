@@ -117,7 +117,7 @@
       "country": "US",
       "website": "https://build.nvidia.com",
       "accent": "#76b900",
-      "summary": "Open-weight Nemotron 3 & 3.5 Super/Ultra reasoning and multimodal models."
+      "summary": "Open-weight Nemotron models spanning Dory2.0 looped reasoning, Cascade agentic coding, and 3/3.5 Super/Ultra multimodal tiers."
     },
     {
       "id": "cohere",
@@ -2183,11 +2183,11 @@
       "id": "nvidia-nemotron",
       "companyId": "nvidia",
       "name": "NVIDIA Nemotron",
-      "tierLabel": "Open Enterprise MoE",
+      "tierLabel": "Open Weights",
       "category": "frontier",
       "access": "open-weights",
       "lifecycle": "active",
-      "summary": "NVIDIA's open-weight hybrid Mamba-Transformer and MoE models for enterprise reasoning, agentic coding, and vision-language work.",
+      "summary": "NVIDIA's open-weight Nemotron suite spans looped dense, hybrid, MoE, and multimodal models for efficient reasoning and agentic coding.",
       "releases": [
         {
           "version": "Nemotron-4 15B",
@@ -2230,6 +2230,12 @@
           "releasedAt": "2026-12-18",
           "highlights": "Open 30B-A3B MoE trained for agentic coding across software engineering, terminal use, cybersecurity, front-end, and 3D tasks.",
           "sourceUrl": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+        },
+        {
+          "version": "Nemotron-Labs Dory2.0 4B",
+          "releasedAt": "2026-12-22",
+          "highlights": "Open 4B looped hybrid GDP-attention model with 256K context and adjustable one-to-four-loop inference compute for stronger reasoning.",
+          "sourceUrl": "https://research.nvidia.com/labs/nemotron/dory2.0/"
         }
       ]
     },

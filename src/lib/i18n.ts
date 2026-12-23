@@ -363,7 +363,7 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'microsoft-transcribe': '公開預覽涵蓋 65 種語言，支援最多 10,000 個偏好關鍵字與說話者分離，一小時音訊可於 6 秒內完成轉錄。',
   'microsoft-phi': '採 MIT 授權的 2.3B Windows 裝置端小型語言模型，支援 32K 上下文、多語生成與工具呼叫。',
   'nvidia-nemotron':
-    '30B 總參數、每 token 激活 3B 的開源 MoE，專攻軟體工程、終端操作、資安、前端與 3D 建立等代理式程式開發任務。',
+    '採 4B 參數的開源權重循環式 GDP／注意力混合架構，支援 256K 上下文，可按請求調整 1 至 4 輪共享層運算，在同一檢查點彈性換取更強推理能力。',
   'cohere-command': '採用 Apache 2.0 授權的 218B 稀疏 MoE，支援 48 種語言與視覺輸入。',
   'cohere-transcribe': '採 Apache 2.0 授權的 2B 與 450M 開源權重語音辨識模型，支援 14 種語言、逐字時間戳記與自動語言偵測，英文錯誤率降低 30%。',
   'cohere-parse':
@@ -578,7 +578,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'microsoft-phi':
     'MIT ライセンスの Windows オンデバイス向け 2.3B 軽量モデル。32K 文脈、多言語生成、ツール呼び出しに対応。',
   'nvidia-nemotron':
-    '総30B・活性3BのオープンMoE。ソフトウェア開発、ターミナル操作、サイバーセキュリティ、フロントエンド、3D制作のエージェント型コーディングに特化。',
+    '4Bパラメータのオープンウェイト循環型GDP・アテンション混合モデル。256K文脈に対応し、共有層を1〜4回反復して単一チェックポイントで推論性能と計算量を調整可能。',
   'cohere-command':
     'Apache 2.0 ライセンスで公開された48言語・視覚入力対応の218B 疎 MoE モデル。',
   'cohere-transcribe':
