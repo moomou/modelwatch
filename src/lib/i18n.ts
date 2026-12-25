@@ -351,7 +351,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'qwen-plus-flash': '支援文字、視覺、音訊與影片即時理解的全模態 Flash 模型。',
   'mistral-large': '422B 總參數、24B 激活的多模態開源權重 MoE 預覽，兼顧前沿智慧、速度與代理及程式開發成本。',
   'mistral-workhorse': '95B 總參數、7B 激活的多模態開源權重 MoE 預覽，可在單張 Hopper GPU 上執行高效率推理、程式開發與資安防禦。',
-  'mistral-voxtral': '整合轉錄、即時語音與自然語音合成的第三代音訊套件。',
+  'mistral-voxtral':
+    'Voxtral 3.1 同步更新 Mini 與 Small 轉錄、Mini 即時轉錄及 Mini TTS 模型版本。',
   'mistral-embed': '1.24B 開源權重模型，將影像、影片與多語文字統一映射至 1,024 維共享嵌入空間。',
   'moonshot-kimi': '名列開源榜首的 K3.1 Pro 代理與程式開發旗艦權重模型。',
   'moonshot-kimi-flash':
@@ -558,7 +559,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'mistral-workhorse':
     '総95B・活性7Bのマルチモーダル・オープンウェイト MoE プレビュー。単一 Hopper GPU で効率的な推論、コーディング、サイバー防御を実行。',
   'mistral-voxtral':
-    '文字起こし・リアルタイム音声対話・自然な音声合成を統合した第3世代オーディオモデル群。',
+    'Voxtral 3.1として、Mini／Small文字起こし、Miniリアルタイム文字起こし、Mini TTSを同時更新。',
   'mistral-embed':
     '画像・動画・多言語テキストを共通の1,024次元埋め込み空間へ統合する1.24Bオープンウェイトモデル。',
   'moonshot-kimi':

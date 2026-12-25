@@ -1840,6 +1840,12 @@
           "releasedAt": "2026-10-20",
           "highlights": "Unified Small/Mini Transcribe 3, Realtime 3, and Voxtral TTS 3 suite.",
           "sourceUrl": "https://mistral.ai/news/voxtral-3/"
+        },
+        {
+          "version": "Voxtral 3.1",
+          "releasedAt": "2026-12-21",
+          "highlights": "Updated Mini and Small Transcribe, realtime transcription, and Mini TTS models across the Voxtral 3.1 suite.",
+          "sourceUrl": "https://legal.mistral.ai/ai-governance/models/voxtral-3/"
         }
       ]
     },
