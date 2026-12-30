@@ -194,7 +194,11 @@ export function resolveModelLinks(
       artificialAnalysisUrl = `https://artificialanalysis.ai/models/${slug}`;
     } else if (line.aaUrl) {
       artificialAnalysisUrl = line.aaUrl;
-    } else if (line.id === 'google-nano-banana' || line.id === 'meta-muse-image') {
+    } else if (
+      line.id === 'google-nano-banana' ||
+      line.id === 'meta-muse-image' ||
+      line.id === 'qwen-image'
+    ) {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/image/models';
     } else if (line.id === 'meta-muse-video') {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/video/models';
@@ -202,7 +206,8 @@ export function resolveModelLinks(
       line.id === 'openai-realtime' ||
       line.id === 'google-gemini-live' ||
       line.id === 'xai-grok-voice' ||
-      line.id === 'meta-muse-voice'
+      line.id === 'meta-muse-voice' ||
+      line.id === 'qwen-audio'
     ) {
       artificialAnalysisUrl = 'https://artificialanalysis.ai/speech-to-speech';
     } else if (line.id === 'mistral-voxtral') {
@@ -228,6 +233,8 @@ export function resolveModelLinks(
         : 'https://arena.ai/leaderboard/image-edit';
     } else if (line.id === 'meta-muse-image') {
       arenaUrl = 'https://arena.ai/leaderboard/text-to-image';
+    } else if (line.id === 'qwen-image') {
+      arenaUrl = 'https://arena.ai/leaderboard/image-edit';
     } else if (line.id === 'meta-muse-video') {
       arenaUrl = 'https://arena.ai/leaderboard/text-to-video';
     } else if (line.category === 'coding') {

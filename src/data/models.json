@@ -63,7 +63,7 @@
       "country": "CN",
       "website": "https://qwen.ai",
       "accent": "#7c3aed",
-      "summary": "Qwen4-Max proprietary frontier alongside prolific Apache-2.0 open-weight and Omni-Flash releases."
+      "summary": "Qwen4-Max proprietary frontier alongside Apache-2.0 open weights, Omni-Flash, Qwen-Audio speech, and Qwen-Image generation."
     },
     {
       "id": "mistral",
@@ -1720,6 +1720,42 @@
           "releasedAt": "2026-09-18",
           "highlights": "Real-time text, vision, audio, and video omni-modal Flash model.",
           "sourceUrl": "https://qwen.ai/blog?id=qwen3.8-omni-flash"
+        }
+      ]
+    },
+    {
+      "id": "qwen-audio",
+      "companyId": "alibaba",
+      "name": "Qwen Audio",
+      "tierLabel": "Speech & Audio",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Alibaba's Qwen-Audio family spans batch and streaming speech recognition, multilingual text-to-speech, and full-duplex agentic voice interaction.",
+      "releases": [
+        {
+          "version": "Qwen-Audio 4 (ASR, TTS & Live)",
+          "releasedAt": "2026-12-30",
+          "highlights": "Combines batch and streaming ASR with speaker diarization, multilingual TTS, and native full-duplex Live interaction with foreground/background agent collaboration.",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+        }
+      ]
+    },
+    {
+      "id": "qwen-image",
+      "companyId": "alibaba",
+      "name": "Qwen Image",
+      "tierLabel": "Image & Video Gen",
+      "category": "multimodal",
+      "access": "proprietary",
+      "lifecycle": "active",
+      "summary": "Alibaba's Qwen image generation and editing line for reference-guided composition, iterative refinement, multilingual typography, and transparent output.",
+      "releases": [
+        {
+          "version": "Qwen-Image 3.5",
+          "releasedAt": "2026-12-30",
+          "highlights": "Unified image generation and editing with up to 10 references, pixel-level consistency across 100+ edit rounds, multilingual text rendering, and transparent RGBA output.",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
         }
       ]
     },

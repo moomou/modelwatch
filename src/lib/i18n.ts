@@ -273,6 +273,8 @@ const ZH_LINE_NAMES: Record<string, string> = {
   'qwen-max': 'Qwen Max 旗艦系列',
   'qwen-open': 'Qwen 開源權重系列',
   'qwen-plus-flash': 'Qwen Plus 與 Flash 系列',
+  'qwen-audio': 'Qwen Audio 語音系列',
+  'qwen-image': 'Qwen Image 影像生成系列',
   'mistral-large': 'Mistral 旗艦系列 (Large / Flash)',
   'mistral-workhorse': 'Mistral Nano / Medium / Small 系列',
   'mistral-voxtral': 'Voxtral 語音系列',
@@ -349,6 +351,10 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'qwen-max': '通義千問 Qwen4 世代多模態旗艦正式全面開放（GA），整合圖文與影片理解、深度推理與複雜代理任務執行。',
   'qwen-open': '採用 35B 總參數、每 token 約激活 3B 的 Apache 2.0 多模態稀疏 MoE，原生支援 100 萬 token 上下文與長時程代理任務。',
   'qwen-plus-flash': '支援文字、視覺、音訊與影片即時理解的全模態 Flash 模型。',
+  'qwen-audio':
+    '整合批次與串流語音辨識、說話者分離、多語文字轉語音與原生全雙工即時互動，並支援重疊語音、情境詞彙及前景／背景代理協作。',
+  'qwen-image':
+    '統一支援文字生圖與影像編輯，單次可使用最多 10 張參考圖，在超過 100 輪編輯中維持像素級一致性，並支援透明 RGBA 輸出與多語文字描繪。',
   'mistral-large': '422B 總參數、24B 激活的多模態開源權重 MoE 預覽，兼顧前沿智慧、速度與代理及程式開發成本。',
   'mistral-workhorse': '95B 總參數、7B 激活的多模態開源權重 MoE 預覽，可在單張 Hopper GPU 上執行高效率推理、程式開發與資安防禦。',
   'mistral-voxtral':
@@ -448,6 +454,8 @@ const JA_LINE_NAMES: Record<string, string> = {
   'qwen-max': 'Qwen Max フラッグシップ',
   'qwen-open': 'Qwen オープンウェイト',
   'qwen-plus-flash': 'Qwen Plus & Flash シリーズ',
+  'qwen-audio': 'Qwen Audio 音声シリーズ',
+  'qwen-image': 'Qwen Image 画像生成シリーズ',
   'mistral-large': 'Mistral フラッグシップ (Large / Flash)',
   'mistral-workhorse': 'Mistral Nano / Medium / Small シリーズ',
   'mistral-voxtral': 'Voxtral 音声シリーズ',
@@ -554,6 +562,10 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
     '総35B・活性3Bの Apache 2.0 マルチモーダル MoE。ネイティブ100万トークン文脈と長期エージェント推論に対応。',
   'qwen-plus-flash':
     'テキスト・画像・音声・動画をリアルタイム理解するオムニモーダル Flash モデル。',
+  'qwen-audio':
+    'バッチ／ストリーミング音声認識、話者分離、多言語TTS、ネイティブ全二重Live対話を統合し、重複発話、文脈語彙、前景・背景エージェント連携に対応。',
+  'qwen-image':
+    '画像生成と編集を統合し、最大10枚の参照画像、100回超の反復編集でのピクセル単位の一貫性、透過RGBA出力、多言語文字描画に対応。',
   'mistral-large':
     '総422B・活性24Bのマルチモーダル・オープンウェイト MoE プレビュー。先端性能、速度、エージェント／コーディングのコスト効率を両立。',
   'mistral-workhorse':
