@@ -1,6 +1,6 @@
 {
   "$schema": "./models.schema.json",
-  "lastVerified": "2026-12-31",
+  "lastVerified": "2027-01-01",
   "companies": [
     {
       "id": "openai",
@@ -36,7 +36,7 @@
       "country": "US",
       "website": "https://x.ai",
       "accent": "#6366f1",
-      "summary": "Rapid-cadence Grok 4.x reasoning flagships and low-latency Grok Voice models."
+      "summary": "Grok 5 frontier beta, rapid-cadence Grok 4.x reasoning flagships, and low-latency Grok Voice models."
     },
     {
       "id": "meta",
@@ -1140,7 +1140,7 @@
       "category": "frontier",
       "access": "proprietary",
       "lifecycle": "active",
-      "summary": "xAI's flagship Colossus-trained reasoning line shipping rapid point upgrades across Grok 4.x.",
+      "summary": "Flagship Grok reasoning line spanning rapid 4.x point upgrades and the 1.8T-parameter Grok 5 beta.",
       "releases": [
         {
           "version": "Grok-2",
@@ -1195,6 +1195,12 @@
           "releasedAt": "2026-09-21",
           "highlights": "Current xAI flagship with stronger coding and agentic tool accuracy.",
           "sourceUrl": "https://x.ai/news/grok-4-7"
+        },
+        {
+          "version": "Grok 5 Beta",
+          "releasedAt": "2026-12-31",
+          "highlights": "1.8T-parameter looped-transformer beta focused on coding, engineering, math, science, and long-horizon agentic work.",
+          "sourceUrl": "https://spacexsi.com/news/grok-5"
         }
       ]
     },

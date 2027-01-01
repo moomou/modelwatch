@@ -334,7 +334,8 @@ const ZH_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-gemini-decision': '單次推論可針對最長 262,144 token 的文字、影像、影片、音訊與 PDF 評估最多 1,000 個是／否、單選或量表問題，以零輸出 token 回傳校準機率與信心分數。',
   'google-gemini-titanium':
     '僅向通過審核的 Fairwind Beacon 夥伴提供，專攻漏洞發現與修補、逆向工程、授權滲透測試及資安營運的端到端前沿模型。',
-  'xai-grok-flagship': 'xAI 目前最新旗艦，顯著強化軟體工程與代理工具呼叫準確度。',
+  'xai-grok-flagship':
+    '1.8 兆參數的迴圈式 Transformer 測試版，主攻程式開發、工程、數學、科學與長時程代理任務。',
   'xai-grok-voice': '第三代高擬真多模態即時語音對話架構。',
   'meta-muse-frontier': 'Muse Ember 1.1 強化代理、程式設計與多模態工作，單次任務成本約減半，並支援更高效率的 100 萬 token 長上下文。',
   'meta-muse-image':
@@ -533,7 +534,7 @@ const JA_CURRENT_HIGHLIGHTS: Record<string, string> = {
   'google-gemini-titanium':
     '審査済みの Fairwind Beacon パートナー向けに提供され、脆弱性の発見・修正、リバースエンジニアリング、認可済み侵入テスト、セキュリティ運用を一貫して支援する最先端モデル。',
   'xai-grok-flagship':
-    'コーディング性能とエージェントのツール呼び出し精度を一段と高めた xAI 現行フラッグシップ。',
+    '1.8兆パラメータのループ型Transformerベータ版で、コーディング、工学、数学、科学、長期エージェント作業に重点。',
   'xai-grok-fast':
     '200万トークンコンテキストを備えた低遅延ツール呼び出し特化エージェントモデル。',
   'xai-grok-voice':

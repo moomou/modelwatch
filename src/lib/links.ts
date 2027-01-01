@@ -93,6 +93,7 @@ const VERIFIED_AA_MODEL_SLUGS: Record<string, string> = {
   'gemma 3 (1b–27b)': 'gemma-3-27b',
 
   // xAI
+  'grok 5 beta': 'grok-5',
   'grok 4.7': 'grok-4-7',
   'grok 4.6': 'grok-4-6',
   'grok 4.5': 'grok-4-5',
